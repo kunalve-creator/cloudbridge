@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltline Estates Dholera</title>
-<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, browse plot photos, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Styled like a survey map in sea blue, deep teal and magenta with an elegant serif.">
+<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, switch to a rotatable 3D view, browse plot photos, compare asking prices by area, review buyer risks, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Styled like a survey map in sea blue, deep teal and magenta with an elegant serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -52,6 +52,15 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12
 .fig{position:relative;min-height:560px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.vt{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:4px;background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--line);box-shadow:0 1px 6px #0002}
+.vt .chip{border:0;min-height:38px}
+#v3{position:absolute;inset:0;background:var(--land);overflow:hidden}
+#v3[hidden]{display:none}
+#c3{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c3:active{cursor:grabbing}
+.lbl3 span{position:absolute;left:0;top:0;font:600 12px Manrope,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 86%,transparent);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.lbl3 span.pn{background:var(--mag);color:#fff;border-radius:999px;padding:1px 7px}
+.hint{position:absolute;left:12px;right:12px;bottom:10px;margin:0;font-size:13px;color:var(--mute);pointer-events:none}
 .pin{cursor:pointer}
 .pin:focus{outline:none}
 .pin:focus circle.o,.pin:hover circle.o{stroke-width:4}
@@ -84,6 +93,20 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 .teal .lead,.teal .small{color:#bcd6d4}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
 .proj{border-top:1px solid #ffffff40;padding-top:16px}
+.src{margin-top:14px;border:0;padding:0}
+.src summary{font-size:15px;color:#fff}
+.src ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#d5e6e4}
+.src li{margin-bottom:6px}
+.pt th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.pt th:last-child{text-align:right}
+.risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.risk div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.risk h3{margin-bottom:8px}
+.risk p{font-size:15px;color:var(--mute);margin:0}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin:0 0 14px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--mag);margin:0}
+@media(max-width:980px){.risk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.risk{grid-template-columns:minmax(0,1fr)}}
 .proj h3{margin-bottom:6px}
 .proj .st{display:inline-block;font-size:13px;font-weight:700;color:#ffc2e0;margin-bottom:6px}
 .proj p{font-size:15px;color:#d5e6e4;margin:0}
@@ -140,28 +163,30 @@ footer .small{color:#8fa9a7}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b4f57"/><path d="M6 22h20M9 17h14M12 12h8" stroke="#bfe3ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#ff4fa8"/></svg><span class="bn">Saltline Estates</span></a>
-  <div class="links"><a href="#map">Map</a><a href="#why">Why Dholera</a><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#costs">Costs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#map">Map</a><a href="#why">Why Dholera</a><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#prices">Prices</a><a href="#costs">Costs</a><a href="#risks">Risks</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div class="htop">
     <div>
       <h1>Land in Dholera, bought and sold with a surveyor's eye</h1>
-      <p class="lead" style="margin-top:16px">A private brokerage for plots inside India's first greenfield smart city. We check every title, town-planning scheme and zone before a plot reaches you, and we place sellers' land with serious buyers only.</p>
+      <p class="lead" style="margin-top:16px">A private brokerage for plots in Dholera, the greenfield smart city planned on the Delhi–Mumbai Industrial Corridor. We check every title, town-planning scheme and zone before a plot reaches you, and we place sellers' land with serious buyers only.</p>
       <div class="cta"><a class="btn pri" href="#contact">Book a private site visit</a><a class="btn" href="#sell">Sell your plot</a></div>
     </div>
     <div class="figs">
-      <div><b>~920 km²</b><span>Dholera Special Investment Region</span></div>
+      <div><b>~920 km²</b><span>Dholera SIR, across 22 villages</span></div>
       <div><b>~100 km</b><span>from Ahmedabad by expressway</span></div>
-      <div><b>~22.5 km²</b><span>Activation Area with trunk roads, water and power</span></div>
-      <div><b>6</b><span>town-planning schemes, TP1 to TP6</span></div>
+      <div><b>22.5 km²</b><span>Activation Area, trunk infrastructure largely complete</span></div>
+      <div><b>~422 km²</b><span>developable, in town-planning schemes TP1 to TP6</span></div>
     </div>
   </div>
 </div></header>
 
 <section id="map" class="band" style="padding-top:0"><div class="wrap">
   <div class="mapbox">
-    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Schematic map of the Dholera Special Investment Region with plots for sale"></svg></div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Schematic map of the Dholera Special Investment Region with plots for sale"></svg>
+      <div id="v3" hidden><canvas id="c3" tabindex="0" aria-label="3D view of the Dholera region. Drag or use arrow keys to rotate, plus and minus to zoom."></canvas><div class="lbl3" id="lbl3"></div><p class="hint" id="hint3">Drag to rotate · scroll or pinch to zoom · tap a pillar</p></div>
+      <div class="vt" role="group" aria-label="Map view"><button type="button" class="chip" data-v="2d" aria-pressed="true">2D map</button><button type="button" class="chip" data-v="3d" aria-pressed="false">3D view</button></div></div>
     <aside class="side">
       <div class="hd">
         <div class="row"><h3>Plots on the map</h3><span class="small" id="cnt"></span></div>
@@ -184,9 +209,20 @@ footer .small{color:#8fa9a7}
 
 <section id="why" class="band teal"><div class="wrap">
   <h2>Why Dholera is on every serious investor's map</h2>
-  <p class="lead" style="margin-top:14px">Dholera SIR is a planned node of the Delhi–Mumbai Industrial Corridor, laid out before it was built: roads, utilities and land use are fixed by town-planning schemes, so a plot's future neighbourhood is known on the day you buy it.</p>
+  <p class="lead" style="margin-top:14px">Dholera SIR is a planned node of the Delhi–Mumbai Industrial Corridor, laid out before it was built: roads, utilities and land use are fixed by town-planning schemes, so a plot's future neighbourhood is known on the day you buy it. It is governed by DSIRDA under the Gujarat Special Investment Region Act, 2009, and developed by DICDL, a company owned 51% by Gujarat and 49% by the Centre through NICDIT. The plan provides for about 2 million residents and 8 lakh jobs at full build-out, decades away.</p>
   <div class="grid3" id="proj"></div>
-  <p class="small" style="margin-top:24px">Status as publicly reported; timelines move, so we confirm the current position with you before any purchase.</p>
+  <p class="small" style="margin-top:24px">Status as reported up to December 2026. Several timelines have slipped before, so we confirm the current position with you before any purchase.</p>
+  <details class="src"><summary>Sources</summary><ul>
+   <li><a href="https://dholera.gujarat.gov.in/faqs">Dholera SIR official portal, FAQ</a>: area, villages, developable area</li>
+   <li><a href="https://nicdc.in/projects/national-industrial-corridor-development-programme/dholera-special-investment-region-gujarat">NICDC, Dholera SIR project page</a>: DMIC node, Activation Area</li>
+   <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246772&amp;reg=3&amp;lang=1">PIB, March 2026</a> and <a href="https://swarajyamag.com/news-brief/pm-modi-inaugurates-ahmedabaddholera-expressway-lays-foundation-for-key-highway-and-flyover-projects-across-gujarat">Swarajya, 31 March 2026</a>: expressway inauguration</li>
+   <li><a href="https://www.devdiscourse.com/article/law-order/3876374-government-notifies-first-semiconductor-fabrication-sez-by-tata-in-dholera">Devdiscourse, April 2026</a>: semiconductor fab SEZ notified</li>
+   <li><a href="https://www.trendforce.com/news/2026/07/20/news-tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028/">TrendForce, 20 July 2026</a>: fab operations expected mid-2028</li>
+   <li><a href="https://english.gujaratsamachar.com/news/gujarat/first-aircraft-lands-successfully-at-under-construction-dholera-international-airport-29656371474.html">Gujarat Samachar, June 2026</a>: airport trial landing</li>
+   <li><a href="https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/indias-first-220-kmph-ahmedabad-dholera-rail-corridor-approved/91965">Construction World, May 2026</a>: semi-high-speed rail approved</li>
+   <li><a href="https://cea.nic.in/wp-content/uploads/rpm_division/2025/02/Quarterly_Status_Report_on_Development_of_Solar_Parks__UMREPPs_in_the_Country_as_on_December2024..pdf">Central Electricity Authority, solar parks status</a>: Dholera solar park capacity</li>
+   <li><a href="https://aecom.com/projects/dholera-special-investment-region/">AECOM, Dholera SIR plan</a>: population and jobs at build-out</li>
+  </ul></details>
 </div></section>
 
 <section id="buy" class="band"><div class="wrap two">
@@ -213,6 +249,23 @@ footer .small{color:#8fa9a7}
   </div>
 </div></section>
 
+<section id="prices" class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>What plots are asking, area by area</h2>
+    <p class="lead" style="margin-top:12px">These are asking prices from brokers and property portals in 2025–26. Dholera has no public series of registered sale prices, so treat any claimed appreciation, including "10x in a decade", as a seller's claim until deeds confirm it.</p>
+    <p class="small">DICDL's published rate of ₹2,750 per sq m applies to large government parcels on 99-year lease, not to private retail plots. Some listings add development charges of about ₹2,000 per sq yd on top of the quoted price.</p>
+  </div>
+  <div>
+    <div class="scroll"><table class="pt"><thead><tr><th>Area</th><th>Asking, ₹ per sq yd</th></tr></thead><tbody>
+      <tr><td>Activation Area, TP1 and TP2</td><td>11,000–15,000+</td></tr>
+      <tr><td>Typical private plots in TP schemes</td><td>6,000–10,000</td></tr>
+      <tr><td>Outer schemes, TP5 and TP6</td><td>3,000–5,000</td></tr>
+      <tr><td>Outside the SIR boundary, nearby</td><td>4,500–9,000</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:10px">Sources: <a href="https://www.businesstoday.in/real-estate/story/semiconductor-chip-push-airport-milestone-rising-land-prices-is-dholera-the-next-real-estate-hotspot-540558-2026-07-03">Business Today, July 2026</a>, <a href="https://housing.com/price-trends/property-rates-for-buy-in-dholera_ahmedabad-P3a87ml54qjfg5mts">Housing.com price trends</a>, <a href="https://www.constructionworld.in/urban-infrastructure/smart-cities-projects/dholera---s-land-prices-rise-tenfold-in-a-decade/74282">Construction World / PTI, May 2025</a>. Ranges vary by road frontage and final-plot status.</p>
+  </div>
+</div></section>
+
 <section id="costs" class="band" style="padding-top:0"><div class="wrap">
   <h2>What a plot really costs</h2>
   <p class="lead" style="margin-top:12px">Price per square yard is only the start. Use the estimator to see the full cheque, including Gujarat stamp duty and registration.</p>
@@ -222,7 +275,8 @@ footer .small{color:#8fa9a7}
       <div class="fld"><div class="row"><label for="rt">Rate per sq yd</label><output id="rto"></output></div><input type="range" id="rt" min="2000" max="25000" step="250" value="8500"></div>
       <div class="fld"><div class="row"><label for="yr">Holding period</label><output id="yro"></output></div><input type="range" id="yr" min="1" max="15" step="1" value="7"></div>
       <div class="fld"><div class="row"><label for="gr">Assumed growth per year</label><output id="gro"></output></div><input type="range" id="gr" min="0" max="20" step="1" value="8"></div>
-      <p class="small">Growth is your own assumption, not a forecast. Stamp duty about 4.9% and registration about 1% in Gujarat; confirm current rates at purchase.</p>
+      <label class="chk"><input type="checkbox" id="fem"> Sole woman buyer (registration fee waived)</label>
+      <p class="small">Growth is your own assumption, not a forecast. Gujarat stamp duty 4.9% and registration 1%, on the higher of deed value and jantri value; confirm at purchase.</p>
     </div>
     <div class="res">
       <div><span class="small">Total outlay today</span><div class="big" id="tot"></div></div>
@@ -230,6 +284,20 @@ footer .small{color:#8fa9a7}
       <div class="bars" id="bars"></div>
     </div>
   </div>
+</div></section>
+
+<section id="risks" class="band" style="padding-top:0"><div class="wrap">
+  <h2>The risks we tell every buyer about</h2>
+  <p class="lead" style="margin-top:12px">Dholera's main projects are now being built, so the risk has moved to the individual plot. These are the points we check with you before any token is paid.</p>
+  <div class="risk">
+    <div><h3>Flooding</h3><p>The region is low-lying land near the Gulf of Khambhat. In July 2026 heavy rain cut off a village in Dholera taluka and closed the Bagodara–Dhandhuka highway. Officials say the raised core roads stay dry; we check each plot's level and drainage.</p></div>
+    <div><h3>Land lost to the TP scheme</h3><p>When an original survey plot becomes a final plot, part of it goes to roads and amenities. Policy statements have cited up to 40–50%, and it varies plot by plot. Buy the final-plot number and area, never the original.</p></div>
+    <div><h3>"Inside the SIR" claims</h3><p>The authority warns that land next to the boundary is being sold as if it were inside, and that it is not party to private deals. We confirm the plot's location against the official TP scheme map.</p></div>
+    <div><h3>Scams and forged papers</h3><p>Enforcement Directorate raids in October 2025 targeted a Dholera plot scheme that took about ₹2,676 crore from around 70,000 people, and police have booked forged-document plot sales. Avoid "guaranteed returns", buy-backs and unregistered projects.</p></div>
+    <div><h3>Resale takes time</h3><p>Plots are not easy to sell quickly, and even brokers suggest holding for 7–10 years. Asking prices are not achieved prices. Buy what you can hold through a slow market.</p></div>
+    <div><h3>Who may buy</h3><p>In Gujarat only farmers may buy agricultural land, and NRIs and OCI holders cannot buy agricultural land at all. Check NA conversion, the 7/12 extract and GujRERA registration for plotted projects.</p></div>
+  </div>
+  <p class="small" style="margin-top:16px">Sources: <a href="https://deshgujarat.com/2026/07/27/dholera-village-cut-off-after-bhogavo-river-swells-ndrf-leads-rescue-operation/">DeshGujarat, 27 July 2026</a>, <a href="https://deshgujarat.com/2026/07/28/bagodara-dhandhuka-highway-remains-closed-as-rainwater-inundates-stretch/">DeshGujarat, 28 July 2026</a>, <a href="https://dholera.gujarat.gov.in/">Dholera SIR official portal</a>, <a href="https://www.newsgram.com/gujarat/2025/10/16/dholera-smart-city-scam-ed-raids-nexa-evergreen">Newsgram, 16 October 2025</a>.</p>
 </div></section>
 
 <section id="faq" class="band" style="padding-top:0"><div class="wrap two">
@@ -300,26 +368,26 @@ let kind='All',sel=null,bud=200;
 $('#chips').innerHTML=kinds.map(k=>`<button class="chip" type="button" aria-pressed="${k==='All'}" data-k="${k}">${k}</button>`).join('');
 const vis=()=>L.filter(l=>(kind==='All'||l.k===kind)&&l.v<=bud*1e5);
 
+const ZN=[
+ ['--zr',[[.31,.40],[.47,.38],[.49,.56],[.33,.68],[.28,.52]]],
+ ['--zc',[[.47,.46],[.58,.44],[.60,.56],[.49,.58]]],
+ ['--zr',[[.47,.58],[.58,.57],[.56,.66],[.46,.66]]],
+ ['--zi',[[.46,.66],[.64,.62],[.61,.84],[.45,.84]]],
+ ['--zk',[[.33,.68],[.46,.66],[.45,.84],[.32,.76]]],
+ ['--zc',[[.50,.27],[.64,.32],[.67,.45],[.58,.44],[.50,.40]]],
+ ['--zk',[[.31,.28],[.50,.25],[.50,.38],[.31,.39]]]
+];
 const s=$('#svg');
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight,X=v=>v*W,Y=v=>v*H,P=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')+'Z';
  const nar=W<520;
  const sea=`M${X(.66)} ${H} C${X(.66)} ${Y(.8)} ${X(.70)} ${Y(.62)} ${X(.74)} ${Y(.55)} C${X(.80)} ${Y(.45)} ${X(.90)} ${Y(.42)} ${W} ${Y(.40)} L${W} ${H}Z`;
  const sir=P([[.30,.26],[.50,.22],[.66,.30],[.70,.48],[.66,.64],[.62,.86],[.44,.86],[.30,.76],[.26,.52]]);
- const zones=[
-  ['--zr',[[.31,.40],[.47,.38],[.49,.56],[.33,.68],[.28,.52]]],
-  ['--zc',[[.47,.46],[.58,.44],[.60,.56],[.49,.58]]],
-  ['--zr',[[.47,.58],[.58,.57],[.56,.66],[.46,.66]]],
-  ['--zi',[[.46,.66],[.64,.62],[.61,.84],[.45,.84]]],
-  ['--zk',[[.33,.68],[.46,.66],[.45,.84],[.32,.76]]],
-  ['--zc',[[.50,.27],[.64,.32],[.67,.45],[.58,.44],[.50,.40]]],
-  ['--zk',[[.31,.28],[.50,.25],[.50,.38],[.31,.39]]]
- ];
  let g=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--teal)" stroke-width="2" opacity=".35"/></pattern></defs>`;
  g+=`<rect width="${W}" height="${H}" fill="var(--land)"/>`;
  for(let i=1;i<6;i++)g+=`<path d="M0 ${Y(.12*i+.05)} Q${X(.3)} ${Y(.12*i)} ${X(.6)} ${Y(.12*i+.06)} T${W} ${Y(.12*i+.02)}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
  g+=`<path d="${sea}" fill="var(--sea)"/><path d="${sea}" fill="none" stroke="var(--teal)" stroke-width="1.5" opacity=".5"/>`;
- g+=zones.map(z=>`<path d="${P(z[1])}" fill="var(${z[0]})" stroke="var(--bg)" stroke-width="2"/>`).join('');
+ g+=ZN.map(z=>`<path d="${P(z[1])}" fill="var(${z[0]})" stroke="var(--bg)" stroke-width="2"/>`).join('');
  g+=`<path d="${P([[.47,.46],[.60,.44],[.62,.60],[.56,.68],[.46,.66]])}" fill="none" stroke="var(--teal)" stroke-width="2.5"/>`;
  g+=`<path d="${sir}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 6"/>`;
  g+=`<rect x="${X(.12)}" y="${Y(.62)}" width="${X(.14)}" height="${Y(.18)}" rx="8" fill="url(#hat)" stroke="var(--teal)" stroke-width="1.5"/>`;
@@ -338,7 +406,7 @@ const draw=()=>{
  g+=lab(X(.19),Y(.85),'Solar park','middle');
  g+=lab(X(.85),Y(.78),'Gulf of Khambhat','middle',nar?13:15);
  g+=lab(X(.53),Y(.42),nar?'Activation Area':'Activation Area (TP2)','middle');
- g+=lab(X(.30),Y(.92),nar?'Rail ↓':'Freight & rail corridor ↓','middle');
+ g+=lab(X(.30),Y(.92),nar?'Rail ↓':'Rail corridor (planned) ↓','middle');
  g+=lab(X(.30),Y(.235),'Dholera SIR boundary','start');
  g+=vis().map(l=>{const x=X(l.x),y=Y(l.y),on=sel===l.id;return `<g class="pin" tabindex="0" role="button" aria-label="${esc(l.t)}" data-id="${l.id}">${on?`<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="var(--mag)" opacity=".2"/>`:''}<circle class="o" cx="${x}" cy="${y}" r="${on?15:12}" fill="var(--mag)" stroke="var(--bg)" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px;font-weight:700">${l.id}</text></g>`}).join('');
  const c=L.find(l=>l.id===sel&&vis().includes(l));
@@ -353,7 +421,7 @@ const list=()=>{
  $('#cnt').textContent=v.length+' of '+L.length;
  $('#budo').textContent=bud>=200?'Any':inr(bud*1e5);
  $('#list').innerHTML=v.length?v.map(l=>`<button type="button" class="item${sel===l.id?' on':''}" data-id="${l.id}"><span class="th">${thumb(l)}<span class="n">${l.id}</span></span><b>${esc(l.t)}</b><span class="p">${inr(l.v)}</span><span class="m">${esc(l.z)} · ${l.sz.toLocaleString('en-IN')} sq yd at ₹${l.r.toLocaleString('en-IN')}/sq yd<br>${esc(l.n)}</span></button>`).join(''):'<p style="padding:18px" class="small">No plots match. Raise the budget or choose another type, or ask us: most of our inventory is never listed publicly.</p>';
- gal();draw();
+ gal();draw();pins3();
 };
 const gal=()=>{const l=L.find(x=>x.id===sel&&vis().includes(x));$('#gal').hidden=!l;if(!l)return;
  const sl=l.ph.length?l.ph.map((u,i)=>`<figure class="sl"><img src="${esc(u)}" alt="${esc(l.t)}, photo ${i+1}"><figcaption>${esc(l.t)} · ${i+1} of ${l.ph.length}</figcaption></figure>`):[`<figure class="sl">${sketch(l)}<figcaption>Plot sketch · site photos shared on request</figcaption></figure>`];
@@ -367,38 +435,139 @@ $('#bud').addEventListener('input',e=>{bud=+e.target.value;list()});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)pick(+b.dataset.id)});
 s.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pick(+p.dataset.id)});
 s.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+p.dataset.id)}});
+// 3D view: zones raised with small buildings, landmarks, plots as clickable pillars.
+let T3=null,on3=false,raf3=0;
+const st3={az:.55,po:.92,d:16,auto:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const W3=16,H3=11,P3=(x,y)=>[(x-.5)*W3,(y-.5)*H3];
+const col=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
+const load3=()=>new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE?ok(window.THREE):no();sc.onerror=no;document.head.appendChild(sc)});
+const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const build3=THREE=>{
+ const cv=$('#c3'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,200);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a8a7a,.78));
+ const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(-6,12,-4);sc.add(sun);
+ const M=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c)});
+ const C={land:col('--land'),sea:col('--sea'),teal:col('--teal'),mag:col('--mag'),ink:col('--ink'),line:col('--line'),zr:col('--zr'),zc:col('--zc'),zi:col('--zi'),zk:col('--zk')};
+ const B=c=>new THREE.MeshBasicMaterial({color:new THREE.Color(c)});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(W3*1.5,H3*1.5),B(C.land));ground.rotation.x=-Math.PI/2;sc.add(ground);
+ const shape=(pts,h,mat,y0=0)=>{const s=new THREE.Shape();pts.forEach(([x,y],i)=>{const [X,Z]=P3(x,y);i?s.lineTo(X,-Z):s.moveTo(X,-Z)});const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat);m.position.y=y0;sc.add(m);return m};
+ shape([[.66,1.25],[.66,.8],[.70,.62],[.74,.55],[.80,.45],[.90,.42],[1.25,.40],[1.25,1.25]],.02,B(new THREE.Color(C.sea).lerp(new THREE.Color(C.teal),.18)),.005);
+ // zones and buildings
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const box=new THREE.BoxGeometry(1,1,1),HT={'--zr':[.18,.5,.16],'--zc':[.45,1.9,.2],'--zi':[.22,.55,.36],'--zk':[.12,.3,.12]};
+ ZN.forEach(([v,p])=>{
+  const c=C[v.slice(2)];shape(p,.05,B(c));
+  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const n=Math.round((x1-x0)*(y1-y0)*(v==='--zk'?900:1500)),[hmin,hmax,w]=HT[v];
+  const mat=v==='--zk'?M(C.teal):M(new THREE.Color(c).multiplyScalar(.86));
+  const geo=v==='--zk'?new THREE.ConeGeometry(.5,1,6):box;
+  const im=new THREE.InstancedMesh(geo,mat,n),o=new THREE.Object3D();let k=0;
+  for(let t=0;t<n*4&&k<n;t++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(!inPoly(x,y,p))continue;
+   const [X,Z]=P3(x,y),h=hmin+rnd()**2*(hmax-hmin);o.position.set(X,.05+h/2,Z);o.scale.set(w*(.7+rnd()*.6),h,w*(.7+rnd()*.6));o.rotation.y=v==='--zi'?0:rnd()*.3;o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
+  im.count=k;sc.add(im)});
+ // SIR boundary
+ const bp=[[.30,.26],[.50,.22],[.66,.30],[.70,.48],[.66,.64],[.62,.86],[.44,.86],[.30,.76],[.26,.52],[.30,.26]].map(([x,y])=>{const [X,Z]=P3(x,y);return new THREE.Vector3(X,.09,Z)});
+ const bl=new THREE.Line(new THREE.BufferGeometry().setFromPoints(bp),new THREE.LineDashedMaterial({color:new THREE.Color(C.ink),dashSize:.25,gapSize:.18}));bl.computeLineDistances();sc.add(bl);
+ // expressway
+ const ep=[[.92,-.05],[.86,.12],[.76,.22],[.66,.30],[.62,.36],[.56,.46]].map(([x,y])=>{const [X,Z]=P3(x,y);return new THREE.Vector3(X,.14,Z)});
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ep),80,.08,8,false),M(C.mag)));
+ // rail corridor as sleepers
+ const rl=new THREE.InstancedMesh(box,M(C.ink),40),ro3=new THREE.Object3D();
+ for(let i=0;i<40;i++){const t=i/39,x=t<.5?.24+t*.12:.30+(t-.5)*.12,[X,Z]=P3(x,t);ro3.position.set(X,.05,Z);ro3.scale.set(.06,.05,.12);ro3.updateMatrix();rl.setMatrixAt(i,ro3.matrix)}sc.add(rl);
+ // airport
+ const [ax,az]=P3(.40,.17),air=new THREE.Group();
+ const rw=new THREE.Mesh(box,M(C.ink));rw.scale.set(2.6,.04,.28);air.add(rw);
+ const tm=new THREE.Mesh(box,M(C.line));tm.scale.set(.9,.3,.35);tm.position.set(.2,.15,.45);air.add(tm);
+ const tw=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.8,10),M(C.teal));tw.position.set(-.5,.4,.5);air.add(tw);
+ air.position.set(ax,.03,az);air.rotation.y=.35;sc.add(air);
+ // fab
+ const [fx,fz]=P3(.53,.76),fab=new THREE.Group();
+ const f1=new THREE.Mesh(box,M(C.teal));f1.scale.set(1.3,.55,.8);f1.position.y=.27;fab.add(f1);
+ const f2=new THREE.Mesh(box,M(C.line));f2.scale.set(.5,.25,.5);f2.position.set(.3,.67,0);fab.add(f2);
+ fab.position.set(fx,.05,fz);sc.add(fab);
+ // solar park panels
+ const sp=new THREE.InstancedMesh(box,M(new THREE.Color(C.teal).multiplyScalar(.55)),48),so=new THREE.Object3D();let si=0;
+ for(let i=0;i<8;i++)for(let j=0;j<6;j++){const [X,Z]=P3(.13+i*.0175,.64+j*.03);so.position.set(X,.12,Z);so.rotation.set(-.5,0,0);so.scale.set(.22,.02,.24);so.updateMatrix();sp.setMatrixAt(si++,so.matrix)}sc.add(sp);
+ const grp=new THREE.Group();sc.add(grp);
+ T3={THREE,ren,sc,cam,grp,mPin:M(C.mag),mOn:M(C.ink),ray:new THREE.Raycaster(),lm:[
+  ['To Ahmedabad ↑',.88,.04,.5],['Expressway',.74,.22,.5],['Airport',.40,.17,.9],['Semiconductor fab',.53,.76,1.1],['Solar park',.19,.71,.6],['Gulf of Khambhat',.86,.74,.3],['Activation Area',.53,.50,2.3]]};
+};
+const lbl3=()=>{if(!T3)return;const L3=$('#lbl3');L3.innerHTML=T3.lm.map(l=>`<span>${esc(l[0])}</span>`).join('')+vis().map(l=>`<span class="pn">${l.id}</span>`).join('');T3.tags=[...L3.children]};
+const pins3=()=>{if(!T3)return;const {THREE,grp}=T3;while(grp.children.length){const c=grp.children.pop();c.geometry.dispose()}
+ vis().forEach(l=>{const on=sel===l.id,[x,z]=P3(l.x,l.y),h=on?2.6:1.5;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,h,10),on?T3.mOn:T3.mPin);m.position.set(x,h/2,z);
+  const b=new THREE.Mesh(new THREE.SphereGeometry(on?.3:.2,20,14),T3.mPin);b.position.set(x,h,z);
+  m.userData.id=b.userData.id=l.id;b.userData.top=h;grp.add(m,b)});
+ lbl3();if(on3&&!raf3)frame3()};
+const frame3=()=>{raf3=0;if(!T3||!on3)return;const {ren,sc,cam,THREE}=T3,cv=ren.domElement,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*ren.getPixelRatio())||cv.height!==Math.round(H*ren.getPixelRatio())){ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+ if(st3.auto)st3.az+=.0016;
+ const d=st3.d*(W<520?1.2:1);cam.position.set(d*Math.sin(st3.po)*Math.sin(st3.az),d*Math.cos(st3.po),d*Math.sin(st3.po)*Math.cos(st3.az)+.6);cam.lookAt(0,0,.6);
+ ren.render(sc,cam);
+ const v=new THREE.Vector3(),put=(el,x,y,z)=>{v.set(x,y,z).project(cam);const hid=v.z>1;el.style.transform=`translate(-50%,-120%) translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px)`;el.style.opacity=hid?0:1};
+ const tags=T3.tags||[],lm=T3.lm;lm.forEach((l,i)=>{const [X,Z]=P3(l[1],l[2]);put(tags[i],X,l[3],Z)});
+ const pins=T3.grp.children.filter(c=>c.userData.top);pins.forEach((p,i)=>{const t=tags[lm.length+i];if(t)put(t,p.position.x,p.userData.top+.25,p.position.z)});
+ if(st3.auto)raf3=requestAnimationFrame(frame3)};
+const kick3=()=>{if(!raf3)raf3=requestAnimationFrame(frame3)};
+const view=async v=>{
+ document.querySelectorAll('.vt .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ on3=v==='3d';$('#v3').hidden=!on3;s.style.visibility=on3?'hidden':'';
+ if(!on3)return;
+ if(!T3){$('#hint3').textContent='Loading 3D view…';
+  try{build3(await load3());$('#hint3').textContent='Drag to rotate · scroll or pinch to zoom · tap a pillar';pins3()}
+  catch(e){$('#hint3').textContent='3D view is not available on this device. Showing the 2D map.';setTimeout(()=>view('2d'),2200);return}}
+ kick3()};
+document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)view(b.dataset.v)});
+{
+ const cv=$('#c3'),pts=new Map();let moved=0,pd=0;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;st3.auto=false});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1){st3.az-=dx*.008;st3.po=Math.min(1.3,Math.max(.25,st3.po-dy*.006))}
+  else{const [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)st3.d=Math.min(30,Math.max(7,st3.d*pd/dd));pd=dd}
+  kick3()});
+ const up=e=>{pts.delete(e.pointerId);pd=0;
+  if(moved<6&&T3){const r=cv.getBoundingClientRect(),m=new T3.THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);T3.ray.setFromCamera(m,T3.cam);const h=T3.ray.intersectObjects(T3.grp.children)[0];if(h)pick(h.object.userData.id)}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pd=0});
+ cv.addEventListener('wheel',e=>{e.preventDefault();st3.auto=false;st3.d=Math.min(30,Math.max(7,st3.d*(1+e.deltaY*.001)));kick3()},{passive:false});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>st3.az+=.12,ArrowRight:()=>st3.az-=.12,ArrowUp:()=>st3.po=Math.max(.25,st3.po-.08),ArrowDown:()=>st3.po=Math.min(1.3,st3.po+.08),'+':()=>st3.d=Math.max(7,st3.d*.9),'=':()=>st3.d=Math.max(7,st3.d*.9),'-':()=>st3.d=Math.min(30,st3.d*1.1)}[e.key];if(k){e.preventDefault();st3.auto=false;k();kick3()}});
+ const ro3w=new ResizeObserver(()=>{if(on3)kick3()});ro3w.observe(cv);
+}
+
 sel=2;list();
 
 const PJ=[
- ['Ahmedabad–Dholera Expressway','Opening in phases','About 109 km access-controlled link that brings Dholera within roughly an hour of Ahmedabad.'],
- ['Dholera International Airport','Under development','Greenfield airport at Navagam on the SIR\'s northern edge, planned for passengers and cargo.'],
- ['Semiconductor fab','Announced 2024','A Tata Electronics fab with PSMC as technology partner, the anchor of an electronics cluster.'],
- ['Activation Area','Trunk infrastructure built','About 22.5 km² with wide roads, water treatment, power and underground utility ducts.'],
- ['Solar park','Planned','A large solar park in the region, part of Gujarat\'s renewable capacity build-out.'],
- ['Rail and freight links','Proposed and planned','Links towards the western dedicated freight corridor and a proposed metro-rail to Ahmedabad.']
+ ['Ahmedabad–Dholera Expressway','Open since 31 March 2026','A 109 km access-controlled road from Ahmedabad to Dholera, built at over ₹5,100 crore.'],
+ ['Dholera International Airport','Under construction','A trial aircraft landed in June 2026. Commercial flights have not started, and no opening date has been announced.'],
+ ['Semiconductor fab','Under construction','The ₹91,000 crore Tata Electronics–PSMC fab. India\'s first chip-fab SEZ was notified here in April 2026; commercial operations are expected around mid-2028.'],
+ ['Activation Area','Largely complete','The 22.54 km² first phase, with trunk roads, the ABCD building and city operations centre, a 50 MLD water treatment plant, sewage treatment and a 400/220 kV substation.'],
+ ['Solar park and clean energy','About 300 MW running','The Dholera solar park is planned at 1,000 MW, with about 300 MW commissioned. ReNew also runs a solar cell and module factory here.'],
+ ['Ahmedabad–Dholera rail','Approved May 2026','A semi-high-speed line approved by the Union Cabinet, at tender stage, with completion targeted around 2030–31.']
 ];
 $('#proj').innerHTML=PJ.map(p=>`<div class="proj"><span class="st">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
 
 const FQ=[
- ['What is a TP scheme and why does it matter?','A town-planning scheme redraws original survey plots into final plots with roads and amenities. Part of the original land is taken for roads and services, so always buy by the final-plot number and area, not the original survey number.'],
+ ['What is a TP scheme and why does it matter?','A town-planning scheme redraws original survey plots into final plots with roads and amenities. Part of the original land is taken for roads and services, often cited at up to 40–50% and varying by plot, so always buy by the final-plot number and area, not the original survey number.'],
+ ['Is the airport open, and when will the chip fab start?','Not yet, as of December 2026. A trial aircraft landed at Dholera airport in June 2026, but commercial flights have not begun. The Tata–PSMC fab is under construction, with commercial operations now expected around mid-2028.'],
  ['Which documents should I see before paying a token?','At minimum the 7/12 and 8A extracts, the title search report, the NA order if the land is converted, the TP scheme final-plot details and the seller\'s identity and power of attorney if anyone signs on their behalf.'],
  ['Is land outside the SIR boundary a good buy?','It can be cheaper, but it falls outside the planned development and often lacks NA conversion. We treat it as long-horizon land and say so plainly.'],
- ['Can NRIs buy plots in Dholera?','NRIs can buy residential and commercial plots in India but not agricultural land. Payment must come through normal banking channels.'],
- ['What are the costs beyond the price?','In Gujarat, stamp duty is about 4.9% and registration about 1% of the deed value, plus legal fees and brokerage. The estimator above shows the full figure.'],
+ ['Can NRIs buy plots in Dholera?','NRIs and OCI holders can buy residential and commercial plots but not agricultural land. Payment must come through normal banking channels. In Gujarat, agricultural land can be bought only by farmers.'],
+ ['What are the costs beyond the price?','In Gujarat, stamp duty is 4.9% and the registration fee 1%, charged on the higher of the deed value and the government jantri value. The registration fee is waived when a woman is the sole owner. Add legal fees and brokerage. The estimator above shows the full figure.'],
  ['How do you charge?','A disclosed brokerage agreed in writing before any site visit. We never take an undisclosed margin on the plot price.']
 ];
 $('#faqs').innerHTML=FQ.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 const calc=()=>{
  const sz=+$('#sz').value,rt=+$('#rt').value,yr=+$('#yr').value,gr=+$('#gr').value;
- const base=sz*rt,sd=base*.049,rg=base*.01,tot=base+sd+rg,fut=base*Math.pow(1+gr/100,yr);
+ const fem=$('#fem').checked,base=sz*rt,sd=base*.049,rg=fem?0:base*.01,tot=base+sd+rg,fut=base*Math.pow(1+gr/100,yr);
  $('#szo').textContent=sz.toLocaleString('en-IN')+' sq yd';$('#rto').textContent='₹'+rt.toLocaleString('en-IN');$('#yro').textContent=yr+(yr>1?' years':' year');$('#gro').textContent=gr+'%';
  $('#tot').textContent=inr(tot);
- $('#brk').innerHTML=[['Plot price',base],['Stamp duty (about 4.9%)',sd],['Registration (about 1%)',rg]].map(r=>`<tr><td>${r[0]}</td><td>${inr(r[1])}</td></tr>`).join('');
+ $('#brk').innerHTML=[['Plot price',base],['Stamp duty (4.9%)',sd],[fem?'Registration (waived)':'Registration (1%)',rg]].map(r=>`<tr><td>${r[0]}</td><td>${inr(r[1])}</td></tr>`).join('');
  const m=Math.max(tot,fut);
  $('#bars').innerHTML=`<div class="bar"><span>Outlay today</span><div style="width:${tot/m*100}%"></div><span>${inr(tot)}</span></div><div class="bar"><span>Value in ${yr} yr</span><div class="g" style="width:${fut/m*100}%"></div><span>${inr(fut)}</span></div><p class="small" style="margin:0">Illustrative only, at your assumed growth rate.</p>`;
 };
-['#sz','#rt','#yr','#gr'].forEach(id=>$(id).addEventListener('input',calc));calc();
+['#sz','#rt','#yr','#gr','#fem'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
 document.querySelectorAll('[data-intent]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=intent][value="${a.dataset.intent}"]`);if(r)r.checked=true}));
 let msg='';
