@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltline Estates Dholera</title>
-<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Styled like a survey map in sea blue, deep teal and magenta with an elegant serif.">
+<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, browse plot photos, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Styled like a survey map in sea blue, deep teal and magenta with an elegant serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -63,7 +63,18 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 .list{overflow-y:auto;max-height:470px;flex:1}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit;font:inherit}
 .item:hover,.item.on{background:var(--teal2)}
-.item .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.item .th{grid-row:span 2;position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--land);border:1px solid var(--line)}
+.th img,.th svg,.sl img,.sl svg{display:block;width:100%;height:100%;object-fit:cover}
+.item .n{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.gal{position:relative;border-bottom:1px solid var(--line)}
+.gal[hidden]{display:none}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/10;background:var(--land)}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;position:relative;margin:0}
+.sl figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--card) 88%,transparent);padding:4px 8px;border-radius:6px}
+.gnav[hidden]{display:none}
+.gnav{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 18px Manrope,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0003}
 .item b{font-weight:700;font-size:15px}
 .item .p{font-weight:700;white-space:nowrap;text-align:right}
 .item .m{font-size:13px;color:var(--mute);grid-column:2/4}
@@ -160,6 +171,7 @@ footer .small{color:#8fa9a7}
           <input type="range" id="bud" min="10" max="200" step="5" value="200">
         </div>
       </div>
+      <div class="gal" id="gal" hidden><div class="track" id="track" tabindex="0" aria-label="Plot photos"></div><div class="gnav"><button type="button" id="gp" aria-label="Previous photo">‹</button><button type="button" id="gn" aria-label="Next photo">›</button></div></div>
       <div class="list" id="list"></div>
     </aside>
   </div>
@@ -277,7 +289,11 @@ const L=[
  {t:'Plot near the airport',k:'Commercial',z:'Logistics, TP4',sz:800,r:9000,x:.42,y:.30,n:'Within a short drive of the airport site'},
  {t:'Agricultural land, outside SIR',k:'Agricultural',z:'Agricultural, NA pending',sz:5000,r:2400,x:.22,y:.40,n:'Long-horizon holding; conversion not guaranteed'}
 ];
-L.forEach((l,i)=>{l.id=i+1;l.v=l.sz*l.r});
+// Photos: put image files in dholera/photos/ and list them per plot, e.g. ph:['photos/2-road.jpg','photos/2-plot.jpg']
+L.forEach((l,i)=>{l.id=i+1;l.v=l.sz*l.r;l.ph=l.ph||[]});
+const ZC={Residential:'--zr',Commercial:'--zc',Industrial:'--zi',Agricultural:'--zk'};
+const sketch=l=>{const w=Math.min(70,28+Math.sqrt(l.sz)*1.1),h=w*.62,x=50-w/2,y=34-h/2;return `<svg viewBox="0 0 100 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="62" fill="var(--land)"/><rect x="0" y="50" width="100" height="12" fill="var(--line)"/><line x1="0" y1="56" x2="100" y2="56" stroke="var(--card)" stroke-dasharray="4 4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(${ZC[l.k]})" stroke="var(--mag)" stroke-width="1.2" stroke-dasharray="3 2"/>${[0,1].map(j=>`<rect x="${j?x+w+2:x-14}" y="${y}" width="12" height="${h}" fill="var(--line)" opacity=".6"/>`).join('')}</svg>`};
+const thumb=l=>l.ph[0]?`<img src="${esc(l.ph[0])}" alt="" loading="lazy">`:sketch(l);
 const inr=v=>v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(1)+' L':'₹'+Math.round(v).toLocaleString('en-IN');
 const kinds=['All','Residential','Commercial','Industrial','Agricultural'];
 let kind='All',sel=null,bud=200;
@@ -336,9 +352,15 @@ const list=()=>{
  const v=vis();
  $('#cnt').textContent=v.length+' of '+L.length;
  $('#budo').textContent=bud>=200?'Any':inr(bud*1e5);
- $('#list').innerHTML=v.length?v.map(l=>`<button type="button" class="item${sel===l.id?' on':''}" data-id="${l.id}"><span class="n">${l.id}</span><b>${esc(l.t)}</b><span class="p">${inr(l.v)}</span><span class="m">${esc(l.z)} · ${l.sz.toLocaleString('en-IN')} sq yd at ₹${l.r.toLocaleString('en-IN')}/sq yd<br>${esc(l.n)}</span></button>`).join(''):'<p style="padding:18px" class="small">No plots match. Raise the budget or choose another type, or ask us: most of our inventory is never listed publicly.</p>';
- draw();
+ $('#list').innerHTML=v.length?v.map(l=>`<button type="button" class="item${sel===l.id?' on':''}" data-id="${l.id}"><span class="th">${thumb(l)}<span class="n">${l.id}</span></span><b>${esc(l.t)}</b><span class="p">${inr(l.v)}</span><span class="m">${esc(l.z)} · ${l.sz.toLocaleString('en-IN')} sq yd at ₹${l.r.toLocaleString('en-IN')}/sq yd<br>${esc(l.n)}</span></button>`).join(''):'<p style="padding:18px" class="small">No plots match. Raise the budget or choose another type, or ask us: most of our inventory is never listed publicly.</p>';
+ gal();draw();
 };
+const gal=()=>{const l=L.find(x=>x.id===sel&&vis().includes(x));$('#gal').hidden=!l;if(!l)return;
+ const sl=l.ph.length?l.ph.map((u,i)=>`<figure class="sl"><img src="${esc(u)}" alt="${esc(l.t)}, photo ${i+1}"><figcaption>${esc(l.t)} · ${i+1} of ${l.ph.length}</figcaption></figure>`):[`<figure class="sl">${sketch(l)}<figcaption>Plot sketch · site photos shared on request</figcaption></figure>`];
+ $('#track').innerHTML=sl.join('');$('#track').scrollLeft=0;document.querySelector('.gnav').hidden=sl.length<2};
+const step=d=>{const t=$('#track');t.scrollTo({left:t.scrollLeft+d*t.clientWidth,behavior:'smooth'})};
+$('#gp').addEventListener('click',()=>step(-1));$('#gn').addEventListener('click',()=>step(1));
+$('#track').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 const pick=id=>{sel=sel===id?null:id;list();const el=document.querySelector(`.item[data-id="${id}"]`);if(el&&sel)el.scrollIntoView({block:'nearest'})};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));list()});
 $('#bud').addEventListener('input',e=>{bud=+e.target.value;list()});
