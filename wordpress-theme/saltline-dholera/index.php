@@ -92,7 +92,9 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 .teal{background:var(--teal);color:#eef6f5}
 .teal .lead,.teal .small{color:#bcd6d4}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
-.proj{border-top:1px solid #ffffff40;padding-top:16px}
+.proj{border:1px solid #ffffff2e;border-radius:14px;padding:16px;background:#ffffff0d}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .3s ease,box-shadow .3s ease}
+.tilt.on{transition:transform .08s linear,box-shadow .3s ease;box-shadow:0 18px 40px -18px #0006}
 .src{margin-top:14px;border:0;padding:0}
 .src summary{font-size:15px;color:#fff}
 .src ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#d5e6e4}
@@ -130,7 +132,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mag);min
 .big{font:600 clamp(36px,5vw,52px) Fraunces,serif;line-height:1;white-space:nowrap}
 .bars{display:grid;gap:10px;margin-top:6px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
-.bar div{height:26px;border-radius:6px;background:var(--teal);transition:width .4s}
+.bar div{position:relative;height:24px;margin-top:8px;background:var(--teal);transition:width .4s}
+.bar div::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:inherit;filter:brightness(1.35);transform:skewX(-45deg);transform-origin:0 100%}
+.bar div::after{content:"";position:absolute;left:100%;top:0;width:8px;height:100%;background:inherit;filter:brightness(.7);transform:skewY(-45deg);transform-origin:0 0}
 .bar div.g{background:var(--mag)}
 .bar span:last-child{text-align:right;font-weight:700;white-space:nowrap}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -157,7 +161,7 @@ footer .small{color:#8fa9a7}
 @media(max-width:980px){.mapbox{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}.list{max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.htop,.two,.calc{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3,.form{grid-template-columns:minmax(0,1fr)}.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.fig{min-height:400px}.bar{grid-template-columns:6em minmax(0,1fr) 5.6em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}.pulse{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div,.tilt{transition:none}.pulse{display:none}}
 </style>
 <?php wp_head(); ?>
 </head>
@@ -421,7 +425,7 @@ const gal=()=>{const l=L.find(x=>x.id===sel&&vis().includes(x));$('#gal').hidden
 const step=d=>{const t=$('#track');t.scrollTo({left:t.scrollLeft+d*t.clientWidth,behavior:'smooth'})};
 $('#gp').addEventListener('click',()=>step(-1));$('#gn').addEventListener('click',()=>step(1));
 $('#track').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-const pick=id=>{sel=sel===id?null:id;list();const el=document.querySelector(`.item[data-id="${id}"]`);if(el&&sel)el.scrollIntoView({block:'nearest'})};
+const pick=id=>{sel=sel===id?null:id;fly3=true;list();const el=document.querySelector(`.item[data-id="${id}"]`);if(el&&sel)el.scrollIntoView({block:'nearest'})};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));list()});
 $('#bud').addEventListener('input',e=>{bud=+e.target.value;list()});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)pick(+b.dataset.id)});
@@ -429,7 +433,8 @@ s.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pick(+p.dat
 s.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+p.dataset.id)}});
 // 3D view: zones raised with small buildings, landmarks, plots as clickable pillars.
 let T3=null,on3=false,raf3=0;
-const st3={az:.55,po:.92,d:16,auto:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+let vis3=true,fly3=false;
+const st3={az:.55,po:.92,d:16,gd:16,tx:0,tz:.6,gx:0,gz:.6,auto:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 const W3=16,H3=11,P3=(x,y)=>[(x-.5)*W3,(y-.5)*H3];
 const col=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
 const load3=()=>new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE?ok(window.THREE):no();sc.onerror=no;document.head.appendChild(sc)});
@@ -486,22 +491,24 @@ const build3=THREE=>{
  T3={THREE,ren,sc,cam,grp,mPin:M(C.mag),mOn:M(C.ink),ray:new THREE.Raycaster(),lm:[
   ['To Ahmedabad ↑',.88,.04,.5],['Expressway',.74,.22,.5],['Airport',.40,.17,.9],['Semiconductor fab',.53,.76,1.1],['Solar park',.19,.71,.6],['Gulf of Khambhat',.86,.74,.3],['Activation Area',.53,.50,2.3]]};
 };
-const lbl3=()=>{if(!T3)return;const L3=$('#lbl3');L3.innerHTML=T3.lm.map(l=>`<span>${esc(l[0])}</span>`).join('')+vis().map(l=>`<span class="pn">${l.id}</span>`).join('');T3.tags=[...L3.children]};
+const lbl3=()=>{if(!T3)return;const L3=$('#lbl3');L3.innerHTML=T3.lm.map(l=>`<span>${esc(l[0])}</span>`).join('')+vis().map(l=>`<span class="pn">${l.id}${sel===l.id?' · '+esc(inr(l.v)):''}</span>`).join('');T3.tags=[...L3.children]};
 const pins3=()=>{if(!T3)return;const {THREE,grp}=T3;while(grp.children.length){const c=grp.children.pop();c.geometry.dispose()}
  vis().forEach(l=>{const on=sel===l.id,[x,z]=P3(l.x,l.y),h=on?2.6:1.5;
   const m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,h,10),on?T3.mOn:T3.mPin);m.position.set(x,h/2,z);
   const b=new THREE.Mesh(new THREE.SphereGeometry(on?.3:.2,20,14),T3.mPin);b.position.set(x,h,z);
   m.userData.id=b.userData.id=l.id;b.userData.top=h;grp.add(m,b)});
+ const c=L.find(l=>l.id===sel&&vis().includes(l));if(c&&fly3){const [x,z]=P3(c.x,c.y);st3.gx=x;st3.gz=z;st3.gd=Math.min(st3.gd,12.5)}else if(!c){st3.gx=0;st3.gz=.6;st3.gd=Math.max(st3.gd,16)}
  lbl3();if(on3&&!raf3)frame3()};
 const frame3=()=>{raf3=0;if(!T3||!on3)return;const {ren,sc,cam,THREE}=T3,cv=ren.domElement,W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*ren.getPixelRatio())||cv.height!==Math.round(H*ren.getPixelRatio())){ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
  if(st3.auto)st3.az+=.0016;
- const d=st3.d*(W<520?1.2:1);cam.position.set(d*Math.sin(st3.po)*Math.sin(st3.az),d*Math.cos(st3.po),d*Math.sin(st3.po)*Math.cos(st3.az)+.6);cam.lookAt(0,0,.6);
+ const k=.1,mv=Math.abs(st3.gx-st3.tx)+Math.abs(st3.gz-st3.tz)+Math.abs(st3.gd-st3.d)>.01;st3.tx+=(st3.gx-st3.tx)*k;st3.tz+=(st3.gz-st3.tz)*k;st3.d+=(st3.gd-st3.d)*k;
+ const d=st3.d*(W<520?1.2:1);cam.position.set(st3.tx+d*Math.sin(st3.po)*Math.sin(st3.az),d*Math.cos(st3.po),st3.tz+d*Math.sin(st3.po)*Math.cos(st3.az));cam.lookAt(st3.tx,0,st3.tz);
  ren.render(sc,cam);
  const v=new THREE.Vector3(),put=(el,x,y,z)=>{v.set(x,y,z).project(cam);const hid=v.z>1;el.style.transform=`translate(-50%,-120%) translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px)`;el.style.opacity=hid?0:1};
  const tags=T3.tags||[],lm=T3.lm;lm.forEach((l,i)=>{const [X,Z]=P3(l[1],l[2]);put(tags[i],X,l[3],Z)});
  const pins=T3.grp.children.filter(c=>c.userData.top);pins.forEach((p,i)=>{const t=tags[lm.length+i];if(t)put(t,p.position.x,p.userData.top+.25,p.position.z)});
- if(st3.auto)raf3=requestAnimationFrame(frame3)};
+ if((st3.auto||mv)&&vis3)raf3=requestAnimationFrame(frame3)};
 const kick3=()=>{if(!raf3)raf3=requestAnimationFrame(frame3)};
 const view=async v=>{
  document.querySelectorAll('.vt .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
@@ -517,17 +524,19 @@ document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.clos
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;st3.auto=false});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId),dx=e.clientX-px,dy=e.clientY-py;pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(pts.size===1){st3.az-=dx*.008;st3.po=Math.min(1.3,Math.max(.25,st3.po-dy*.006))}
-  else{const [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)st3.d=Math.min(30,Math.max(7,st3.d*pd/dd));pd=dd}
+  else{const [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)st3.gd=Math.min(30,Math.max(7,st3.gd*pd/dd));pd=dd}
   kick3()});
  const up=e=>{pts.delete(e.pointerId);pd=0;
   if(moved<6&&T3){const r=cv.getBoundingClientRect(),m=new T3.THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);T3.ray.setFromCamera(m,T3.cam);const h=T3.ray.intersectObjects(T3.grp.children)[0];if(h)pick(h.object.userData.id)}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pd=0});
- cv.addEventListener('wheel',e=>{e.preventDefault();st3.auto=false;st3.d=Math.min(30,Math.max(7,st3.d*(1+e.deltaY*.001)));kick3()},{passive:false});
- cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>st3.az+=.12,ArrowRight:()=>st3.az-=.12,ArrowUp:()=>st3.po=Math.max(.25,st3.po-.08),ArrowDown:()=>st3.po=Math.min(1.3,st3.po+.08),'+':()=>st3.d=Math.max(7,st3.d*.9),'=':()=>st3.d=Math.max(7,st3.d*.9),'-':()=>st3.d=Math.min(30,st3.d*1.1)}[e.key];if(k){e.preventDefault();st3.auto=false;k();kick3()}});
+ cv.addEventListener('wheel',e=>{e.preventDefault();st3.auto=false;st3.gd=Math.min(30,Math.max(7,st3.gd*(1+e.deltaY*.001)));kick3()},{passive:false});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>st3.az+=.12,ArrowRight:()=>st3.az-=.12,ArrowUp:()=>st3.po=Math.max(.25,st3.po-.08),ArrowDown:()=>st3.po=Math.min(1.3,st3.po+.08),'+':()=>st3.gd=Math.max(7,st3.gd*.9),'=':()=>st3.gd=Math.max(7,st3.gd*.9),'-':()=>st3.gd=Math.min(30,st3.gd*1.1)}[e.key];if(k){e.preventDefault();st3.auto=false;k();kick3()}});
  const ro3w=new ResizeObserver(()=>{if(on3)kick3()});ro3w.observe(cv);
+ const io3=new IntersectionObserver(es=>{vis3=es[0].isIntersecting;if(vis3&&on3)kick3()});io3.observe(cv);
 }
 
 sel=L.length>1?2:(L.length?1:null);list();
+view('3d');
 
 const PJ=[
  ['Ahmedabad–Dholera Expressway','Open since 31 March 2026','A 109 km access-controlled road from Ahmedabad to Dholera, built at over ₹5,100 crore.'],
@@ -561,6 +570,11 @@ const calc=()=>{
 };
 ['#sz','#rt','#yr','#gr','#fem'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.proj,.risk>div,.figs>div,.steps li').forEach(el=>{el.classList.add('tilt');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.classList.add('on');el.style.setProperty('--ry',(x*6).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});
+  el.addEventListener('pointerleave',()=>{el.classList.remove('on');el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')})});
+}
 document.querySelectorAll('[data-intent]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=intent][value="${a.dataset.intent}"]`);if(r)r.checked=true}));
 let msg='';
 $('#frm').addEventListener('submit',e=>{
