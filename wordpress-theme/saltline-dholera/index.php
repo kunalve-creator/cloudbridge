@@ -42,7 +42,30 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12
 .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:500}
 .links a{text-decoration:none;padding:6px 0}
 .links a:hover{color:var(--mag)}
-.hero{padding-bottom:0}
+.hero{background:linear-gradient(180deg,#05262b 0%,#0a4a52 48%,#17707a 76%,#d9a679 100%);color:#fff;overflow:hidden}
+.hero .band{padding-bottom:8px}
+.hero h1{color:#fff;font-size:clamp(36px,5.4vw,62px)}
+.hero .lead{color:#cfe3e1}
+.hero .btn:not(.pri){color:#fff;border-color:#ffffff99}
+.hero .btn.pri{box-shadow:0 10px 30px -10px #c40f72}
+.hero .figs{border-left-color:#ff4fa8}
+.hero .figs span{color:#b4d3d0}
+#sky{display:block;width:100%;height:clamp(140px,17vw,240px);margin-top:-6px}
+#sky .cars{stroke-dasharray:5 26;animation:drive 7s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-310}}
+.tl{position:relative;margin-top:28px}
+.tl svg{display:block;width:100%;height:250px}
+.tl svg text{fill:#fff;stroke:none;font:600 13px Manrope,sans-serif}
+.tl svg text.d{fill:#ffc2e0;font-weight:700}
+.tl ol{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid #ffffff55}
+.tl li{position:relative;padding:0 0 14px 6px;font-size:15px;color:#d5e6e4}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:#ff4fa8;border:2px solid #0b4f57}
+.tl li.pl::before{background:#0b4f57;border-color:#ff4fa8}
+.tl li b{color:#fff;margin-right:6px}
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#128c4a;color:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px #0008}
+.wafab svg{width:24px;height:24px}
+.wafab:hover{filter:brightness(1.1)}
+@media(max-width:600px){.wafab span{display:none}.wafab{padding:0;width:56px;justify-content:center}}
 .htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
 .htop .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-left:2px solid var(--mag);padding-left:24px}
@@ -161,7 +184,7 @@ footer .small{color:#8fa9a7}
 @media(max-width:980px){.mapbox{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}.list{max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.htop,.two,.calc{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3,.form{grid-template-columns:minmax(0,1fr)}.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.fig{min-height:400px}.bar{grid-template-columns:6em minmax(0,1fr) 5.6em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div,.tilt{transition:none}.pulse{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sky .cars{animation:none}.bar div,.tilt{transition:none}.pulse{display:none}}
 </style>
 <?php wp_head(); ?>
 </head>
@@ -172,7 +195,7 @@ footer .small{color:#8fa9a7}
   <div class="links"><a href="#map">Map</a><a href="#why">Why Dholera</a><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#prices">Prices</a><a href="#costs">Costs</a><a href="#risks">Risks</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 </div></nav>
 
-<header class="band hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="band"><div class="wrap">
   <div class="htop">
     <div>
       <h1>Land in Dholera, bought and sold with a surveyor's eye</h1>
@@ -186,9 +209,11 @@ footer .small{color:#8fa9a7}
       <div><b>~422 km²</b><span>developable, in town-planning schemes TP1 to TP6</span></div>
     </div>
   </div>
-</div></header>
+</div></div>
+<svg id="sky" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
 
-<section id="map" class="band" style="padding-top:0"><div class="wrap">
+<section id="map" class="band"><div class="wrap">
   <div class="mapbox">
     <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Schematic map of the Dholera Special Investment Region with plots for sale"></svg>
       <div id="v3" hidden><canvas id="c3" tabindex="0" aria-label="3D view of the Dholera region. Drag or use arrow keys to rotate, plus and minus to zoom."></canvas><div class="lbl3" id="lbl3"></div><p class="hint" id="hint3">Drag to rotate · scroll or pinch to zoom · tap a pillar</p></div>
@@ -216,6 +241,7 @@ footer .small{color:#8fa9a7}
 <section id="why" class="band teal"><div class="wrap">
   <h2>Why Dholera is on every serious investor's map</h2>
   <p class="lead" style="margin-top:14px">Dholera SIR is a planned node of the Delhi–Mumbai Industrial Corridor, laid out before it was built: roads, utilities and land use are fixed by town-planning schemes, so a plot's future neighbourhood is known on the day you buy it. It is governed by DSIRDA under the Gujarat Special Investment Region Act, 2009, and developed by DICDL, a company owned 51% by Gujarat and 49% by the Centre through NICDIT. The plan provides for about 2 million residents and 8 lakh jobs at full build-out, decades away.</p>
+  <div class="tl" id="tl" aria-label="Dholera milestones from 2009 to 2031"></div>
   <div class="grid3" id="proj"></div>
   <p class="small" style="margin-top:24px">Status as reported up to December 2026. Several timelines have slipped before, so we confirm the current position with you before any purchase.</p>
   <details class="src"><summary>Sources</summary><ul>
@@ -336,6 +362,8 @@ footer .small{color:#8fa9a7}
     <div class="done" id="done"><p><b>Your message is ready.</b> Open it in WhatsApp to send, or copy it.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn pri" id="wa" href="#">Open in WhatsApp</a><button class="btn" type="button" id="cp">Copy message</button></div></div>
   </form>
 </div></section>
+
+<a class="wafab" id="wafab" href="#contact" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.6l-.5.6c-.1.2-.2.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3-.1.7-.6 1-.5.3-1.3.6-2.4.3-2.6-.7-4.9-3-5.6-5.6-.3-1.1-.1-1.9.2-2.4z" fill="#fff"/></svg><span>WhatsApp us</span></a>
 
 <footer class="band"><div class="wrap">
   <div><h3 class="bn">Saltline Estates</h3><p>Sale and purchase of verified land in Dholera Smart City, Gujarat.</p><p class="small">Information on this site is general and not legal or investment advice. Plot availability, prices and project timelines change; verify before you buy. <?php if ( sd_has_samples() ) : ?>Plots marked sample are placeholders.<?php endif; ?></p></div>
@@ -538,6 +566,44 @@ document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.clos
 sel=L.length>1?2:(L.length?1:null);list();
 view('3d');
 
+{
+ const sk=$('#sky');let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+ let g='<defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc98a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/></radialGradient><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9a9c"/><stop offset="1" stop-color="#0b4f57"/></linearGradient><linearGradient id="twG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16545c"/><stop offset=".55" stop-color="#0f414a"/><stop offset="1" stop-color="#0a343b"/></linearGradient></defs>';
+ g+='<circle cx="1215" cy="176" r="160" fill="url(#sunG)"/><circle cx="1215" cy="180" r="34" fill="#ffe2ad"/>';
+ g+='<path d="M0 206 C220 194 420 200 620 192 C820 186 930 196 1040 198 V240 H0Z" fill="#0a454c"/>';
+ g+='<path d="M1000 198 C1110 191 1300 190 1440 192 V240 H1000Z" fill="url(#seaG)"/>';
+ for(let i=0;i<9;i++)g+=`<line x1="${1060+R()*330}" x2="${1080+R()*330}" y1="${200+i*4}" y2="${200+i*4}" stroke="#ffe2ad" stroke-width="1.5" opacity="${(.25+R()*.4).toFixed(2)}"/>`;
+ for(let j=0;j<3;j++)for(let i=0;i<10;i++){const x=30+i*27+j*9,y=196+j*10;g+=`<polygon points="${x},${y} ${x+21},${y} ${x+25},${y+7} ${x+4},${y+7}" fill="#17606a" stroke="#6fc0c2" stroke-width=".6"/>`}
+ g+='<g fill="#0c3f46"><rect x="356" y="118" width="9" height="82"/><polygon points="346,118 375,118 371,104 350,104"/><rect x="350" y="98" width="21" height="6" fill="#ffd99a" opacity=".8"/><rect x="380" y="176" width="80" height="24"/></g>';
+ g+='<g transform="translate(250 70) rotate(-9)" fill="#d7ecea"><ellipse cx="0" cy="0" rx="26" ry="3.6"/><polygon points="-4,0 8,0 -6,13 -11,13"/><polygon points="-4,0 8,0 -6,-11 -11,-11"/><polygon points="-22,0 -16,0 -24,-7 -27,-7"/></g>';
+ let x=470;const lit=[];
+ while(x<770){const w=14+R()*20,c=1-Math.abs((x-615)/170),h=36+c*c*120*(.55+R()*.45);
+  g+=`<rect x="${x.toFixed(1)}" y="${(200-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="url(#twG)"/>`;
+  for(let yy=200-h+6;yy<194;yy+=8)for(let xx=x+3;xx<x+w-4;xx+=6)if(R()<.28)lit.push(`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="2.6" height="3.4"/>`);
+  x+=w+2+R()*4}
+ g+=`<g fill="#ffd99a" opacity=".85">${lit.join('')}</g>`;
+ g+='<g><rect x="588" y="92" width="48" height="108" fill="#135a62"/><rect x="584" y="86" width="56" height="8" fill="#1d7480"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="588" x2="636" y1="${100+i*8}" y2="${100+i*8}" stroke="#7cc9c9" stroke-width=".6" opacity=".6"/>`).join('')+'</g>';
+ g+='<g fill="#0e3c43"><rect x="805" y="164" width="160" height="36"/><rect x="832" y="152" width="90" height="12" fill="#14535b"/><rect x="935" y="122" width="8" height="42"/><rect x="949" y="132" width="7" height="32"/></g><rect x="812" y="176" width="146" height="3" fill="#7fe0e0" opacity=".7"/>';
+ g+='<path d="M0 240 V226 C240 214 520 230 760 222 C960 216 1200 230 1440 224 V240Z" fill="#06292e"/>';
+ g+='<path d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#c40f72" stroke-width="6"/><path class="cars" d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';
+ sk.innerHTML=g;
+ const TL=[[2009.5,'2009','Gujarat SIR Act passed',0],[2016.1,'2016','DICDL formed',0],[2024.2,'Mar 2024','Chip fab ground-breaking',0],[2026.4,'2026','Expressway opens, fab SEZ notified, rail approved, airport trial landing',0],[2028.5,'~2028','Fab operations expected',1],[2030.7,'~2031','Ahmedabad rail target',1]];
+ const tl=$('#tl');
+ const dtl=()=>{const W=tl.clientWidth;
+  if(W<900){tl.innerHTML='<ol>'+TL.map(t=>`<li class="${t[3]?'pl':''}"><b>${t[1]}</b>${t[2]}</li>`).join('')+'</ol>';return}
+  const x0=2008,x1=2032,X=v=>16+(v-x0)/(x1-x0)*(W-32),Y=125,dn=new Date(),now=Math.min(x1,dn.getFullYear()+dn.getMonth()/12);
+  let h=`<line x1="${X(x0)}" x2="${X(now)}" y1="${Y}" y2="${Y}" stroke="#ff4fa8" stroke-width="3"/><line x1="${X(now)}" x2="${X(x1)}" y1="${Y}" y2="${Y}" stroke="#ffffff66" stroke-width="3" stroke-dasharray="6 6"/>`;
+  for(let y=2010;y<=2032;y+=2)h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${Y-4}" y2="${Y+4}" stroke="#ffffff88"/><text x="${X(y)}" y="${Y+22}" text-anchor="middle" style="font-weight:500;fill:#a9c9c6">${y}</text>`;
+  h+=`<line x1="${X(now)}" x2="${X(now)}" y1="${Y-14}" y2="${Y+14}" stroke="#ffe2ad" stroke-width="2"/><text x="${X(now)}" y="${Y-20}" text-anchor="middle" style="fill:#ffe2ad">Today</text>`;
+  TL.forEach((t,i)=>{const x=X(t[0]),up=i%2===0,ly=up?32:182,end=i===2||i===3||x+175>W,a=end?'end':'start',tx=end?x+4:x-4;
+   const words=t[2].split(' '),lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>(i===3?34:26)){lines.push(cur.trim());cur=w}else cur+=' '+w});lines.push(cur.trim());
+   h+=`<line x1="${x}" x2="${x}" y1="${up?ly+4+lines.length*16:Y+8}" y2="${up?Y-8:ly-14}" stroke="#ffffff55"/>`;
+   h+=`<circle cx="${x}" cy="${Y}" r="7" fill="${t[3]?'#0b4f57':'#ff4fa8'}" stroke="${t[3]?'#ff4fa8':'#0b4f57'}" stroke-width="2.5"/>`;
+   h+=`<text class="d" x="${tx}" y="${ly}" text-anchor="${a}">${t[1]}</text>`+lines.map((l,k)=>`<text x="${tx}" y="${ly+16+k*16}" text-anchor="${a}">${l}</text>`).join('')});
+  tl.innerHTML=`<svg role="img" aria-label="Timeline of Dholera milestones">${h}</svg>`};
+ const rot=new ResizeObserver(dtl);rot.observe(tl);
+ $('#wafab').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('Hello '+CFG.brand+', I am interested in land in Dholera.');
+}
 const PJ=[
  ['Ahmedabad–Dholera Expressway','Open since 31 March 2026','A 109 km access-controlled road from Ahmedabad to Dholera, built at over ₹5,100 crore.'],
  ['Dholera International Airport','Under construction','A trial aircraft landed in June 2026. Commercial flights have not started, and no opening date has been announced.'],
