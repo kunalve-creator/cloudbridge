@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltline Estates Dholera</title>
-<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, explore a rotatable 3D model of the region that flies to each plot, tilt 3D cards, an illustrated skyline hero, a milestone timeline, a WhatsApp chat button, browse plot photos, compare asking prices by area, review buyer risks, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Styled like a survey map in sea blue, deep teal and magenta with an elegant serif.">
+<meta name="claude:search" content="A premium real estate website for buying and selling land in Dholera Smart City, Gujarat. Visitors explore an interactive schematic map of the Dholera Special Investment Region with plot listings pinned on it, filter plots by type and budget, explore a rotatable 3D model of the region that flies to each plot, tilt 3D cards, an illustrated skyline hero, a milestone timeline, a WhatsApp chat button, browse plot photos, compare asking prices by area, review buyer risks, read about the expressway, airport and semiconductor projects, estimate purchase costs, and send a buy or sell enquiry. Modern look in cobalt blue and coral with a geometric sans-serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a private, exclusive land brokerage; calm, confident, expert
    IDEA a surveyor's town-planning map of the Dholera SIR, the way land is really bought here
    PICTURE a large live schematic map: gulf, SIR boundary, zones, expressway, airport, fab, plots pinned
-   COLOUR white / deep night ground, deep gulf teal bands, sea blue, survey magenta accent
-   TYPE Fraunces display + Manrope text
+   COLOUR white / near-black ground, cobalt blue bands, sky blue, coral accent
+   TYPE Sora display + Inter text
    LAYOUT title across the top, map full width beneath with a listing card; phone: title, map, list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1417);--ink:light-dark(#10191d,#eef3f2);--mute:light-dark(#4d5c61,#a9b8bb);--teal:light-dark(#0b4f57,#0e5a63);--teal2:light-dark(#e3f0ef,#12262a);--sea:light-dark(#bfe3ee,#123947);--land:light-dark(#f7f5ec,#15211f);--line:light-dark(#d9e2e1,#26393c);--mag:light-dark(#c40f72,#ff4fa8);--card:light-dark(#ffffff,#111d20);--zr:light-dark(#f6e7b8,#3b3620);--zi:light-dark(#e5d6ee,#2f2639);--zc:light-dark(#f8cfc4,#41282a);--zk:light-dark(#d3ebd7,#1d3426)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d12);--ink:light-dark(#0d1117,#eef1f6);--mute:light-dark(#535b6b,#a7afbf);--teal:light-dark(#1a35d8,#2444e6);--teal2:light-dark(#edf0ff,#151b36);--sea:light-dark(#bcd5ff,#17295a);--land:light-dark(#f5f6fa,#12151d);--line:light-dark(#dde2ec,#272d3b);--mag:light-dark(#e03a12,#ff6a45);--card:light-dark(#ffffff,#13161f);--zr:light-dark(#ffe7a3,#3b3620);--zi:light-dark(#ddd4ff,#2f2639);--zc:light-dark(#ffcabb,#41282a);--zk:light-dark(#c8efd9,#1d3426)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,56px)}
-h2{font-size:clamp(28px,3.6vw,42px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.035em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,54px)}
+h2{font-size:clamp(26px,3.2vw,40px)}
 h3{font-size:20px;letter-spacing:-.01em}
 p{margin:0 0 12px}
 a{color:inherit}
@@ -31,57 +31,57 @@ a{color:inherit}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
 .small{font-size:13px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.pri{background:var(--mag);border-color:var(--mag);color:#fff}
 .btn:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font:600 21px Fraunces,serif;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px Sora,system-ui,sans-serif;text-decoration:none;margin-right:auto}
 .logo svg{width:30px;height:30px}
 .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:500}
 .links a{text-decoration:none;padding:6px 0}
 .links a:hover{color:var(--mag)}
-.hero{background:linear-gradient(180deg,#05262b 0%,#0a4a52 48%,#17707a 76%,#d9a679 100%);color:#fff;overflow:hidden}
+.hero{background:linear-gradient(180deg,#080d33 0%,#1428a8 48%,#3d5cff 76%,#ff9a6b 100%);color:#fff;overflow:hidden}
 .hero .band{padding-bottom:8px}
-.hero h1{color:#fff;font-size:clamp(36px,5.4vw,62px)}
-.hero .lead{color:#cfe3e1}
+.hero h1{color:#fff;font-size:clamp(34px,4.9vw,60px)}
+.hero .lead{color:#d6ddff}
 .hero .btn:not(.pri){color:#fff;border-color:#ffffff99}
-.hero .btn.pri{box-shadow:0 10px 30px -10px #c40f72}
-.hero .figs{border-left-color:#ff4fa8}
-.hero .figs span{color:#b4d3d0}
+.hero .btn.pri{box-shadow:0 10px 30px -10px #e03a12}
+.hero .figs{border-left-color:#ff6a45}
+.hero .figs span{color:#b9c4ff}
 #sky{display:block;width:100%;height:clamp(140px,17vw,240px);margin-top:-6px}
 #sky .cars{stroke-dasharray:5 26;animation:drive 7s linear infinite}
 @keyframes drive{to{stroke-dashoffset:-310}}
 .tl{position:relative;margin-top:28px}
 .tl svg{display:block;width:100%;height:250px}
-.tl svg text{fill:#fff;stroke:none;font:600 13px Manrope,sans-serif}
-.tl svg text.d{fill:#ffc2e0;font-weight:700}
+.tl svg text{fill:#fff;stroke:none;font:600 13px Inter,sans-serif}
+.tl svg text.d{fill:#ffc9b8;font-weight:700}
 .tl ol{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid #ffffff55}
-.tl li{position:relative;padding:0 0 14px 6px;font-size:15px;color:#d5e6e4}
-.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:#ff4fa8;border:2px solid #0b4f57}
-.tl li.pl::before{background:#0b4f57;border-color:#ff4fa8}
+.tl li{position:relative;padding:0 0 14px 6px;font-size:15px;color:#dbe1ff}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:#ff6a45;border:2px solid #1a35d8}
+.tl li.pl::before{background:#1a35d8;border-color:#ff6a45}
 .tl li b{color:#fff;margin-right:6px}
-.wafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#128c4a;color:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px #0008}
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#128c4a;color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px #0008}
 .wafab svg{width:24px;height:24px}
 .wafab:hover{filter:brightness(1.1)}
 @media(max-width:600px){.wafab span{display:none}.wafab{padding:0;width:56px;justify-content:center}}
 .htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
 .htop .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-left:2px solid var(--mag);padding-left:24px}
-.figs b{display:block;font:600 clamp(26px,3vw,34px) Fraunces,serif;white-space:nowrap}
+.figs b{display:block;font:600 clamp(26px,3vw,34px) Sora,system-ui,sans-serif;white-space:nowrap}
 .figs span{font-size:14px;color:var(--mute)}
 .mapbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--land)}
 .fig{position:relative;min-height:560px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+svg text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
 .vt{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:4px;background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--line);box-shadow:0 1px 6px #0002}
 .vt .chip{border:0;min-height:38px}
 #v3{position:absolute;inset:0;background:var(--land);overflow:hidden}
 #v3[hidden]{display:none}
 #c3{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #c3:active{cursor:grabbing}
-.lbl3 span{position:absolute;left:0;top:0;font:600 12px Manrope,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 86%,transparent);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.lbl3 span{position:absolute;left:0;top:0;font:600 12px Inter,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 86%,transparent);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .lbl3 span.pn{background:var(--mag);color:#fff;border-radius:999px;padding:1px 7px}
 .hint{position:absolute;left:12px;right:12px;bottom:10px;margin:0;font-size:13px;color:var(--mute);pointer-events:none}
 .pin{cursor:pointer}
@@ -90,7 +90,7 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 .side{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
 .side .hd{padding:16px 18px;border-bottom:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 13px Manrope,sans-serif;cursor:pointer}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .list{overflow-y:auto;max-height:470px;flex:1}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit;font:inherit}
@@ -106,21 +106,21 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 .sl figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--card) 88%,transparent);padding:4px 8px;border-radius:6px}
 .gnav[hidden]{display:none}
 .gnav{position:absolute;top:10px;right:10px;display:flex;gap:6px}
-.gnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 18px Manrope,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0003}
+.gnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0003}
 .item b{font-weight:700;font-size:15px}
 .item .p{font-weight:700;white-space:nowrap;text-align:right}
 .item .m{font-size:13px;color:var(--mute);grid-column:2/4}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px max(5vw,16px) 0;font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
-.teal{background:var(--teal);color:#eef6f5}
-.teal .lead,.teal .small{color:#bcd6d4}
+.teal{background:var(--teal);color:#f1f3ff}
+.teal .lead,.teal .small{color:#c3ccff}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
 .proj{border:1px solid #ffffff2e;border-radius:14px;padding:16px;background:#ffffff0d}
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .3s ease,box-shadow .3s ease}
 .tilt.on{transition:transform .08s linear,box-shadow .3s ease;box-shadow:0 18px 40px -18px #0006}
 .src{margin-top:14px;border:0;padding:0}
 .src summary{font-size:15px;color:#fff}
-.src ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#d5e6e4}
+.src ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#dbe1ff}
 .src li{margin-bottom:6px}
 .pt th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line)}
 .pt th:last-child{text-align:right}
@@ -133,8 +133,8 @@ svg text{font:600 13px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;str
 @media(max-width:980px){.risk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.risk{grid-template-columns:minmax(0,1fr)}}
 .proj h3{margin-bottom:6px}
-.proj .st{display:inline-block;font-size:13px;font-weight:700;color:#ffc2e0;margin-bottom:6px}
-.proj p{font-size:15px;color:#d5e6e4;margin:0}
+.proj .st{display:inline-block;font-size:13px;font-weight:700;color:#ffc9b8;margin-bottom:6px}
+.proj p{font-size:15px;color:#dbe1ff;margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s}
 .steps li{position:relative;padding:0 0 18px 48px;counter-increment:s}
@@ -148,11 +148,11 @@ label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .fld{margin-bottom:18px}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .row output{font-weight:700;white-space:nowrap}
-input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
 textarea{min-height:96px;resize:vertical}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--mag);min-height:32px}
 .res{display:grid;gap:14px;align-content:start}
-.big{font:600 clamp(36px,5vw,52px) Fraunces,serif;line-height:1;white-space:nowrap}
+.big{font:600 clamp(36px,5vw,52px) Sora,system-ui,sans-serif;line-height:1;white-space:nowrap}
 .bars{display:grid;gap:10px;margin-top:6px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
 .bar div{position:relative;height:24px;margin-top:8px;background:var(--teal);transition:width .4s}
@@ -176,11 +176,11 @@ details p{margin:10px 0 0;color:var(--mute)}
 .seg input:focus-visible+span{outline:3px solid var(--mag);outline-offset:2px}
 .done{display:none;grid-column:1/-1;background:var(--teal2);border-radius:12px;padding:16px;margin-top:14px}
 .done.on{display:block}
-footer{background:#071f23;color:#c9dbd9}
+footer{background:#080b1c;color:#c8cee0}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
 footer h3{color:#fff;margin-bottom:10px}
 footer a{color:#fff}
-footer .small{color:#8fa9a7}
+footer .small{color:#8e96ab}
 @media(max-width:980px){.mapbox{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}.list{max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.htop,.two,.calc{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid3,.form{grid-template-columns:minmax(0,1fr)}.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.fig{min-height:400px}.bar{grid-template-columns:6em minmax(0,1fr) 5.6em}}
@@ -189,7 +189,7 @@ footer .small{color:#8fa9a7}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b4f57"/><path d="M6 22h20M9 17h14M12 12h8" stroke="#bfe3ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#ff4fa8"/></svg><span class="bn">Saltline Estates</span></a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1a35d8"/><path d="M6 22h20M9 17h14M12 12h8" stroke="#bcd5ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#ff6a45"/></svg><span class="bn">Saltline Estates</span></a>
   <div class="links"><a href="#map">Map</a><a href="#why">Why Dholera</a><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#prices">Prices</a><a href="#costs">Costs</a><a href="#risks">Risks</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 </div></nav>
 
@@ -355,9 +355,10 @@ footer .small{color:#8fa9a7}
     <div class="fld"><label for="fp">Phone</label><input id="fp" name="phone" type="tel" required autocomplete="tel" placeholder="+91"></div>
     <div class="fld"><label for="ft">Plot type</label><select id="ft" name="type"><option>Residential plot</option><option>Commercial plot</option><option>Industrial plot</option><option>Agricultural land</option><option>Not sure yet</option></select></div>
     <div class="fld"><label for="fb">Budget or asking price</label><select id="fb" name="budget"><option>Under ₹25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–1 crore</option><option>₹1–2 crore</option><option>Above ₹2 crore</option></select></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0">
     <div class="fld full"><label for="fm">Message</label><textarea id="fm" name="msg" placeholder="Plot number, TP scheme, preferred visit date"></textarea></div>
     <div class="full"><button class="btn pri" type="submit" style="width:100%">Prepare my enquiry</button></div>
-    <div class="done" id="done"><p><b>Your message is ready.</b> Open it in WhatsApp to send, or copy it.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn pri" id="wa" href="#">Open in WhatsApp</a><button class="btn" type="button" id="cp">Copy message</button></div></div>
+    <div class="done" id="done"><p><b>Your message is ready.</b> Open it in WhatsApp to send, or copy it.<span id="ref"></span></p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn pri" id="wa" href="#">Open in WhatsApp</a><button class="btn" type="button" id="cp">Copy message</button></div></div>
   </form>
 </div></section>
 
@@ -576,37 +577,37 @@ view('3d');
 
 {
  const sk=$('#sky');let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
- let g='<defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc98a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/></radialGradient><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9a9c"/><stop offset="1" stop-color="#0b4f57"/></linearGradient><linearGradient id="twG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16545c"/><stop offset=".55" stop-color="#0f414a"/><stop offset="1" stop-color="#0a343b"/></linearGradient></defs>';
+ let g='<defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc98a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/></radialGradient><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#1a35d8"/></linearGradient><linearGradient id="twG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2fa0"/><stop offset=".55" stop-color="#14237e"/><stop offset="1" stop-color="#0d1960"/></linearGradient></defs>';
  g+='<circle cx="1215" cy="176" r="160" fill="url(#sunG)"/><circle cx="1215" cy="180" r="34" fill="#ffe2ad"/>';
- g+='<path d="M0 206 C220 194 420 200 620 192 C820 186 930 196 1040 198 V240 H0Z" fill="#0a454c"/>';
+ g+='<path d="M0 206 C220 194 420 200 620 192 C820 186 930 196 1040 198 V240 H0Z" fill="#0c1a6b"/>';
  g+='<path d="M1000 198 C1110 191 1300 190 1440 192 V240 H1000Z" fill="url(#seaG)"/>';
  for(let i=0;i<9;i++)g+=`<line x1="${1060+R()*330}" x2="${1080+R()*330}" y1="${200+i*4}" y2="${200+i*4}" stroke="#ffe2ad" stroke-width="1.5" opacity="${(.25+R()*.4).toFixed(2)}"/>`;
- for(let j=0;j<3;j++)for(let i=0;i<10;i++){const x=30+i*27+j*9,y=196+j*10;g+=`<polygon points="${x},${y} ${x+21},${y} ${x+25},${y+7} ${x+4},${y+7}" fill="#17606a" stroke="#6fc0c2" stroke-width=".6"/>`}
- g+='<g fill="#0c3f46"><rect x="356" y="118" width="9" height="82"/><polygon points="346,118 375,118 371,104 350,104"/><rect x="350" y="98" width="21" height="6" fill="#ffd99a" opacity=".8"/><rect x="380" y="176" width="80" height="24"/></g>';
- g+='<g transform="translate(250 70) rotate(-9)" fill="#d7ecea"><ellipse cx="0" cy="0" rx="26" ry="3.6"/><polygon points="-4,0 8,0 -6,13 -11,13"/><polygon points="-4,0 8,0 -6,-11 -11,-11"/><polygon points="-22,0 -16,0 -24,-7 -27,-7"/></g>';
+ for(let j=0;j<3;j++)for(let i=0;i<10;i++){const x=30+i*27+j*9,y=196+j*10;g+=`<polygon points="${x},${y} ${x+21},${y} ${x+25},${y+7} ${x+4},${y+7}" fill="#1f37b5" stroke="#8fa6ff" stroke-width=".6"/>`}
+ g+='<g fill="#0f1c6e"><rect x="356" y="118" width="9" height="82"/><polygon points="346,118 375,118 371,104 350,104"/><rect x="350" y="98" width="21" height="6" fill="#ffd99a" opacity=".8"/><rect x="380" y="176" width="80" height="24"/></g>';
+ g+='<g transform="translate(250 70) rotate(-9)" fill="#e3e8ff"><ellipse cx="0" cy="0" rx="26" ry="3.6"/><polygon points="-4,0 8,0 -6,13 -11,13"/><polygon points="-4,0 8,0 -6,-11 -11,-11"/><polygon points="-22,0 -16,0 -24,-7 -27,-7"/></g>';
  let x=470;const lit=[];
  while(x<770){const w=14+R()*20,c=1-Math.abs((x-615)/170),h=36+c*c*120*(.55+R()*.45);
   g+=`<rect x="${x.toFixed(1)}" y="${(200-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="url(#twG)"/>`;
   for(let yy=200-h+6;yy<194;yy+=8)for(let xx=x+3;xx<x+w-4;xx+=6)if(R()<.28)lit.push(`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="2.6" height="3.4"/>`);
   x+=w+2+R()*4}
  g+=`<g fill="#ffd99a" opacity=".85">${lit.join('')}</g>`;
- g+='<g><rect x="588" y="92" width="48" height="108" fill="#135a62"/><rect x="584" y="86" width="56" height="8" fill="#1d7480"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="588" x2="636" y1="${100+i*8}" y2="${100+i*8}" stroke="#7cc9c9" stroke-width=".6" opacity=".6"/>`).join('')+'</g>';
- g+='<g fill="#0e3c43"><rect x="805" y="164" width="160" height="36"/><rect x="832" y="152" width="90" height="12" fill="#14535b"/><rect x="935" y="122" width="8" height="42"/><rect x="949" y="132" width="7" height="32"/></g><rect x="812" y="176" width="146" height="3" fill="#7fe0e0" opacity=".7"/>';
- g+='<path d="M0 240 V226 C240 214 520 230 760 222 C960 216 1200 230 1440 224 V240Z" fill="#06292e"/>';
- g+='<path d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#c40f72" stroke-width="6"/><path class="cars" d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';
+ g+='<g><rect x="588" y="92" width="48" height="108" fill="#2038bd"/><rect x="584" y="86" width="56" height="8" fill="#3552e6"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="588" x2="636" y1="${100+i*8}" y2="${100+i*8}" stroke="#9db0ff" stroke-width=".6" opacity=".6"/>`).join('')+'</g>';
+ g+='<g fill="#0e1a66"><rect x="805" y="164" width="160" height="36"/><rect x="832" y="152" width="90" height="12" fill="#1a2c96"/><rect x="935" y="122" width="8" height="42"/><rect x="949" y="132" width="7" height="32"/></g><rect x="812" y="176" width="146" height="3" fill="#a9b9ff" opacity=".7"/>';
+ g+='<path d="M0 240 V226 C240 214 520 230 760 222 C960 216 1200 230 1440 224 V240Z" fill="#070c2e"/>';
+ g+='<path d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#e03a12" stroke-width="6"/><path class="cars" d="M-10 236 C300 216 640 238 1000 222 C1180 214 1320 222 1450 218" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';
  sk.innerHTML=g;
  const TL=[[2009.5,'2009','Gujarat SIR Act passed',0],[2016.1,'2016','DICDL formed',0],[2024.2,'Mar 2024','Chip fab ground-breaking',0],[2026.4,'2026','Expressway opens, fab SEZ notified, rail approved, airport trial landing',0],[2028.5,'~2028','Fab operations expected',1],[2030.7,'~2031','Ahmedabad rail target',1]];
  const tl=$('#tl');
  const dtl=()=>{const W=tl.clientWidth;
   if(W<900){tl.innerHTML='<ol>'+TL.map(t=>`<li class="${t[3]?'pl':''}"><b>${t[1]}</b>${t[2]}</li>`).join('')+'</ol>';return}
   const x0=2008,x1=2032,X=v=>16+(v-x0)/(x1-x0)*(W-32),Y=125,dn=new Date(),now=Math.min(x1,dn.getFullYear()+dn.getMonth()/12);
-  let h=`<line x1="${X(x0)}" x2="${X(now)}" y1="${Y}" y2="${Y}" stroke="#ff4fa8" stroke-width="3"/><line x1="${X(now)}" x2="${X(x1)}" y1="${Y}" y2="${Y}" stroke="#ffffff66" stroke-width="3" stroke-dasharray="6 6"/>`;
-  for(let y=2010;y<=2032;y+=2)h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${Y-4}" y2="${Y+4}" stroke="#ffffff88"/><text x="${X(y)}" y="${Y+22}" text-anchor="middle" style="font-weight:500;fill:#a9c9c6">${y}</text>`;
+  let h=`<line x1="${X(x0)}" x2="${X(now)}" y1="${Y}" y2="${Y}" stroke="#ff6a45" stroke-width="3"/><line x1="${X(now)}" x2="${X(x1)}" y1="${Y}" y2="${Y}" stroke="#ffffff66" stroke-width="3" stroke-dasharray="6 6"/>`;
+  for(let y=2010;y<=2032;y+=2)h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${Y-4}" y2="${Y+4}" stroke="#ffffff88"/><text x="${X(y)}" y="${Y+22}" text-anchor="middle" style="font-weight:500;fill:#aebaff">${y}</text>`;
   h+=`<line x1="${X(now)}" x2="${X(now)}" y1="${Y-14}" y2="${Y+14}" stroke="#ffe2ad" stroke-width="2"/><text x="${X(now)}" y="${Y-20}" text-anchor="middle" style="fill:#ffe2ad">Today</text>`;
   TL.forEach((t,i)=>{const x=X(t[0]),up=i%2===0,ly=up?32:182,end=i===2||i===3||x+175>W,a=end?'end':'start',tx=end?x+4:x-4;
    const words=t[2].split(' '),lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>(i===3?34:26)){lines.push(cur.trim());cur=w}else cur+=' '+w});lines.push(cur.trim());
    h+=`<line x1="${x}" x2="${x}" y1="${up?ly+4+lines.length*16:Y+8}" y2="${up?Y-8:ly-14}" stroke="#ffffff55"/>`;
-   h+=`<circle cx="${x}" cy="${Y}" r="7" fill="${t[3]?'#0b4f57':'#ff4fa8'}" stroke="${t[3]?'#ff4fa8':'#0b4f57'}" stroke-width="2.5"/>`;
+   h+=`<circle cx="${x}" cy="${Y}" r="7" fill="${t[3]?'#1a35d8':'#ff6a45'}" stroke="${t[3]?'#ff6a45':'#1a35d8'}" stroke-width="2.5"/>`;
    h+=`<text class="d" x="${tx}" y="${ly}" text-anchor="${a}">${t[1]}</text>`+lines.map((l,k)=>`<text x="${tx}" y="${ly+16+k*16}" text-anchor="${a}">${l}</text>`).join('')});
   tl.innerHTML=`<svg role="img" aria-label="Timeline of Dholera milestones">${h}</svg>`};
  const rot=new ResizeObserver(dtl);rot.observe(tl);
@@ -656,6 +657,8 @@ $('#frm').addEventListener('submit',e=>{
  msg=`Hello ${CFG.brand}, I want to ${f.get('intent').toLowerCase()} in Dholera.\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nPlot type: ${f.get('type')}\nBudget: ${f.get('budget')}`+(sel?`\nInterested in plot ${sel}: ${L[sel-1].t}`:'')+(f.get('msg')?`\nNote: ${f.get('msg')}`:'');
  $('#wa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
  $('#done').classList.add('on');
+ if(CFG.ajax){const d=new URLSearchParams();d.set('action','sd_lead');for(const k of ['intent','name','phone','type','budget','msg','website'])d.set(k,f.get(k)||'');d.set('plot',sel?L[sel-1].t:'');
+  fetch(CFG.ajax,{method:'POST',body:d}).then(x=>x.json()).then(j=>{if(j&&j.success){$('#ref').textContent=' Your reference is #'+j.data.ref+'.';msg+='\nRef: #'+j.data.ref;$('#wa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg)}}).catch(()=>{})}
 });
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('#cp').textContent='Copied'}catch(_){$('#cp').textContent='Copy not allowed here'}});
 }

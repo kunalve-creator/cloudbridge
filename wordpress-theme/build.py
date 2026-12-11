@@ -22,6 +22,7 @@ r('Schematic, not to scale. Listings and prices are sample entries for layout. '
 r('Brand name, contacts and listings are placeholders.', '<?php if ( sd_has_samples() ) : ?>Plots marked sample are placeholders.<?php endif; ?>')
 r('<p class="small">Phone, email and address shown are placeholders.</p>', "<?php if ( 'desk@example.com' === $sd_cfg['email'] ) : ?><p class=\"small\">Phone, email and address shown are placeholders. Edit them in Appearance, Customize, Business details.</p><?php endif; ?>")
 r('nav{position:sticky;top:0;', '.admin-bar nav{top:32px}\n@media(max-width:782px){.admin-bar nav{top:46px}}\nnav{position:sticky;top:0;')
+r('Your enquiry opens as a ready-written WhatsApp message to our desk, so nothing is stored on this site.', 'Your enquiry is saved with our desk and opens as a ready-written WhatsApp message, so you can reach us at once.')
 assert '<?' not in src
 open(os.path.join(here, 'saltline-dholera', 'index.php'), 'w').write(s)
 z = os.path.join(here, 'saltline-dholera.zip')

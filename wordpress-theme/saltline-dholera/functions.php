@@ -110,6 +110,7 @@ function sd_config() {
 	$o = array();
 	foreach ( sd_defaults() as $k => $d ) { $o[ $k ] = get_theme_mod( 'sd_' . $k, $d[1] ); }
 	$o['wa'] = preg_replace( '/\D/', '', $o['wa'] );
+	$o['ajax'] = admin_url( 'admin-ajax.php' );
 	return $o;
 }
 
@@ -169,3 +170,5 @@ function sd_has_samples() {
 	}
 	return false;
 }
+
+require_once get_template_directory() . '/leads.php';
