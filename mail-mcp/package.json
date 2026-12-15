@@ -1,7 +1,7 @@
 {
   "name": "mail-mcp",
   "version": "1.0.0",
-  "description": "MCP server for Claude: read, search, reply, send and delete iCloud Mail and Gmail",
+  "description": "MCP server for Claude and Gemini: read, search, reply, send and delete iCloud Mail and Gmail",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
