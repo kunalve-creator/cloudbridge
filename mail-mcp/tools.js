@@ -62,6 +62,19 @@ function loadAccounts(env = process.env) {
 
 export const ACCOUNTS = loadAccounts();
 export const READ_ONLY = ["1", "true", "yes"].includes(String(process.env.MAIL_MCP_READ_ONLY || "").toLowerCase());
+export const WHATSAPP_ENABLED = ["1", "true", "yes"].includes(String(process.env.WHATSAPP_ENABLED || "").toLowerCase());
+
+// One WhatsApp connection per process, shared by every MCP session.
+let whatsapp = null;
+let registerWhatsAppTools = null;
+export async function initWhatsApp(defaultDir) {
+  if (!WHATSAPP_ENABLED || whatsapp) return whatsapp;
+  const mod = await import("./whatsapp.js");
+  registerWhatsAppTools = mod.registerWhatsAppTools;
+  whatsapp = new mod.WhatsApp(process.env.WHATSAPP_DATA_DIR || defaultDir);
+  await whatsapp.start().catch((err) => (whatsapp.lastError = err.message));
+  return whatsapp;
+}
 
 function getAccount(name) {
   const names = Object.keys(ACCOUNTS);
@@ -585,6 +598,7 @@ export function createMailServer() {
     );
   }
 
+  if (whatsapp) registerWhatsAppTools(server, whatsapp, { readOnly: READ_ONLY, ok: safe });
   return server;
 }
 

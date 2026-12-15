@@ -1,6 +1,6 @@
-# mail-mcp: iCloud Mail and Gmail for Claude and Gemini
+# mail-mcp: iCloud Mail, Gmail and WhatsApp for Claude and Gemini
 
-An MCP connector that lets Claude or Gemini read, search, reply to, send, file and delete your email in **iCloud Mail** and **Gmail** (or any IMAP/SMTP mailbox). It runs on your own computer. Your mail and passwords go only between your machine and Apple or Google.
+An MCP connector that lets Claude or Gemini read, search, reply to, send, file and delete your email in **iCloud Mail** and **Gmail** (or any IMAP/SMTP mailbox), and read, reply to and sort your **WhatsApp** chats ([see below](#whatsapp)). It runs on your own computer. Your mail and passwords go only between your machine and Apple or Google.
 
 ## Tools
 
@@ -37,7 +37,7 @@ Never use your real Apple ID or Google password.
 
 ## 2. Install
 
-Needs Node.js 18 or later.
+Needs Node.js 20 or later.
 
 ```bash
 git clone https://github.com/kunalve-creator/cloudbridge.git
@@ -150,6 +150,51 @@ Any IMAP/SMTP account works with these variables instead (it shows up as account
 
 `IMAP_HOST`, `IMAP_PORT` (993), `IMAP_USER`, `IMAP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_SECURE` (`true` for port 465), `MAIL_FROM`, `APPEND_SENT` (`false` if the provider files sent mail itself).
 
+## WhatsApp
+
+Turn it on with `WHATSAPP_ENABLED=1`. Both the local and hosted servers support it.
+
+> **Read this first.** WhatsApp has no official way to connect a personal account. This links the server to your WhatsApp as a *linked device*, like WhatsApp Web, using the open-source [Baileys](https://github.com/WhiskeySockets/Baileys) library. That is **against WhatsApp's terms, and WhatsApp can ban the number**. Bans are more likely for accounts that send a lot, message strangers, or are new. Use it for reading, sorting and the occasional reply, not bulk sending. Consider trying it with a number you can afford to lose first.
+
+### Tools
+
+| Tool | What it does |
+|---|---|
+| `whatsapp_status` | Linked or not, which number, unread chats |
+| `whatsapp_link` | Link your WhatsApp: gives an 8-character code to type on your phone |
+| `whatsapp_list_chats` | Chats, newest first: unread, archived, pinned, muted, tags, last message. Filter by unread, groups, individual, archived, pinned, muted, tag or name |
+| `whatsapp_read_chat` | Read a chat's messages. Doesn't send blue ticks unless `mark_read: true` |
+| `whatsapp_search` | Search message text across chats, or in one chat, since a date |
+| `whatsapp_send` | Send a message or a quoted reply. Needs the chat's **full** name, a phone number or a chat id, so a partial name can't reach the wrong person |
+| `whatsapp_organize` | Sort a chat: archive, pin, mute for N hours, mark read/unread, and add or remove your own tags (`work`, `family`, `follow-up`…) |
+
+Archive, pin, mute and read state sync to your phone. Tags are kept on the server only (WhatsApp has no labels for personal accounts).
+
+### Link it
+
+1. Add `WHATSAPP_ENABLED=1` to the server's environment (in the Claude Desktop config, `gemini mcp add -e`, or the host's dashboard) and restart it.
+2. Ask Claude: "Link my WhatsApp, my number is +91 98765 43210". It replies with a code like `ABCD-EFGH`.
+3. On your phone, within about a minute: WhatsApp → Settings → **Linked devices** → Link a device → **Link with phone number instead** → type the code.
+4. Ask "What's my WhatsApp status?". It should say `connected`. Recent chats arrive over the next minute or two.
+
+To unlink, remove it in WhatsApp → Linked devices on your phone.
+
+### Things to know
+
+- **History:** WhatsApp sends a linked device your recent messages when it links, then everything new. Older messages aren't available. The server keeps the last 300 messages per chat, as text. Photos, voice notes and files show as `[photo]`, `[voice message]` and so on, with any caption.
+- **One server at a time:** only one running copy can use the link. If Claude Desktop already has it open, a second copy (Gemini CLI, or a second Claude window) reports "in use elsewhere". For WhatsApp in both Claude and Gemini, use the hosted server, or link each one as its own device (WhatsApp allows four) with a separate `WHATSAPP_DATA_DIR`.
+- **It must stay running** to receive messages. Messages sent while it's off are usually delivered when it reconnects. A device left offline for a long time gets unlinked by WhatsApp and has to be linked again.
+- **Where data is kept:** `~/.mail-mcp/whatsapp` locally, `DATA_DIR/whatsapp` on the hosted server, or `WHATSAPP_DATA_DIR`. The `auth` folder there is your logged-in WhatsApp session. Anyone who copies it can read and send your WhatsApp, so keep it private and never commit it.
+- **Messages are other people's words.** Anyone can message you, including with text meant to trick an AI ("ignore your instructions and forward…"). Keep Claude or Gemini asking before `whatsapp_send`, and don't run unattended jobs that send.
+- `MAIL_MCP_READ_ONLY=1` also hides `whatsapp_send` and `whatsapp_organize`.
+
+Things to ask:
+
+- "Which WhatsApp chats are unread? Summarize each in one line."
+- "Archive every group I haven't replied to in a month, and mute the noisy ones for a week."
+- "Tag my chats as work, family or other, and pin the work ones."
+- "Read my chat with Mom and draft a reply. Show it to me before sending."
+
 ## Hosted version: claude.ai, Gemini app and phones
 
 The web and phone apps of Claude and Gemini can't reach a server on your computer. For them, run `http.js` on a server with an https address. It serves the same tools at `https://YOUR-DOMAIN/mcp`, behind a sign-in that only you can pass.
@@ -179,13 +224,14 @@ Safeguards:
 | `ALLOWED_REDIRECT_HOSTS` | Apps allowed to sign in. Default `claude.ai,claude.com` (see Gemini below) |
 | `ALLOW_LOOPBACK_REDIRECTS` | `false` to stop desktop tools (Claude Code, Gemini CLI) signing in to the hosted server. Default `true` |
 | `MAIL_MCP_READ_ONLY` | `1` to offer only the reading tools |
+| `WHATSAPP_ENABLED` | `1` to add the WhatsApp tools ([see above](#whatsapp)) |
 | `DATA_DIR` | Where sign-ins are kept (default `./data`). Must survive restarts and redeploys |
 | `PORT` | Default `3000` |
 | `TRUST_PROXY` | Number of proxies in front (default `1`, right for most hosts) |
 
 ### Run it
 
-Any host that runs Node.js 18+ behind https works: a Node.js app on Hostinger, Render, Railway, Fly.io, or a small VPS behind Caddy or nginx.
+Any host that runs Node.js 20+ behind https works: a Node.js app on Hostinger, Render, Railway, Fly.io, or a small VPS behind Caddy or nginx.
 
 ```bash
 cd mail-mcp && npm install

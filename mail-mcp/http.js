@@ -22,7 +22,7 @@ import { mcpAuthRouter, getOAuthProtectedResourceMetadataUrl } from "@modelconte
 import { requireBearerAuth } from "@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js";
 import { InvalidClientMetadataError, InvalidGrantError, InvalidRequestError, InvalidTargetError, InvalidTokenError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { createMailServer, ACCOUNTS, READ_ONLY } from "./tools.js";
+import { createMailServer, initWhatsApp, ACCOUNTS, READ_ONLY, WHATSAPP_ENABLED } from "./tools.js";
 
 // ------------------------------------------------------------------ config
 
@@ -41,7 +41,7 @@ const MCP_URL = new URL("mcp", BASE);
 
 const OWNER_PASSWORD = env.OWNER_PASSWORD || "";
 if (OWNER_PASSWORD.length < 16) fatal("set OWNER_PASSWORD to a password of at least 16 characters.");
-if (!Object.keys(ACCOUNTS).length) fatal("no mail accounts configured (ICLOUD_EMAIL + ICLOUD_APP_PASSWORD, or GMAIL_EMAIL + GMAIL_APP_PASSWORD).");
+if (!Object.keys(ACCOUNTS).length && !WHATSAPP_ENABLED) fatal("nothing to serve: configure a mail account (ICLOUD_EMAIL + ICLOUD_APP_PASSWORD, or GMAIL_EMAIL + GMAIL_APP_PASSWORD) and/or set WHATSAPP_ENABLED=1.");
 
 const ALLOWED_REDIRECT_HOSTS = (env.ALLOWED_REDIRECT_HOSTS || "claude.ai,claude.com")
   .split(",")
@@ -62,6 +62,7 @@ const MAX_CLIENTS = 200;
 const DATA_DIR = path.resolve(env.DATA_DIR || "data");
 const STATE_FILE = path.join(DATA_DIR, "state.json");
 fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+const whatsapp = await initWhatsApp(path.join(DATA_DIR, "whatsapp"));
 
 let state = { passwordSalt: null, passwordHash: null, clients: {}, tokens: {} };
 try {
@@ -228,9 +229,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 function sendLoginPage(res, { id, client, redirectUri, error, status = 200 }) {
   const host = new URL(redirectUri).host;
   const name = client.client_name || "An app";
-  const accounts = Object.values(ACCOUNTS)
-    .map((a) => esc(a.from || a.user))
-    .join(", ");
+  const accounts = [...Object.values(ACCOUNTS).map((a) => esc(a.from || a.user)), ...(whatsapp ? ["your WhatsApp"] : [])].join(", ");
   res
     .status(status)
     .set({
@@ -251,9 +250,9 @@ button{margin-top:12px;width:100%;font-size:16px;padding:10px;border:0;border-ra
 .err{color:#d70015}.small{color:#6e6e73;font-size:14px}
 @media (prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}.box{background:#1c1c1e}}
 </style></head><body>
-<h1>Allow access to your email?</h1>
+<h1>Allow access to your messages?</h1>
 <div class="box"><strong>${esc(name)}</strong> at <strong>${esc(host)}</strong> wants to
-${READ_ONLY ? "read" : "read, send, move and delete"} email in: ${accounts}.</div>
+${READ_ONLY ? "read" : "read, send and organize"} messages in: ${accounts}.</div>
 <p class="small">Only continue if you just tried to connect this mail connector yourself, from ${esc(host)}.</p>
 ${error ? `<p class="err">${esc(error)}</p>` : ""}
 <form method="post" action="${esc(new URL("login", BASE).pathname)}">
@@ -342,5 +341,5 @@ app.delete(MCP_URL.pathname, notAllowed);
 
 app.listen(PORT, () => {
   console.error(`mail-mcp (hosted) listening on port ${PORT}. Connector URL: ${MCP_URL.href}`);
-  console.error(`Accounts: ${Object.keys(ACCOUNTS).join(", ")}${READ_ONLY ? " (read-only)" : ""}. Apps allowed to sign in: ${ALLOWED_REDIRECT_HOSTS.join(", ")}${ALLOW_LOOPBACK ? ", local desktop tools" : ""}.`);
+  console.error(`Accounts: ${Object.keys(ACCOUNTS).join(", ") || "none"}${whatsapp ? `, WhatsApp (${whatsapp.state})` : ""}${READ_ONLY ? " (read-only)" : ""}. Apps allowed to sign in: ${ALLOWED_REDIRECT_HOSTS.join(", ")}${ALLOW_LOOPBACK ? ", local desktop tools" : ""}.`);
 });
