@@ -32,7 +32,8 @@ function fatal(msg) {
 }
 
 const env = process.env;
-const PORT = Number(env.PORT || 3000);
+// Some hosts pass a socket path rather than a port number.
+const PORT = /^\d+$/.test(env.PORT || "") ? Number(env.PORT) : env.PORT || 3000;
 if (!env.PUBLIC_URL) fatal("set PUBLIC_URL to the https address this server is reached at.");
 const BASE = new URL(env.PUBLIC_URL.replace(/\/+$/, "") + "/");
 const isLocalBase = ["localhost", "127.0.0.1"].includes(BASE.hostname);
