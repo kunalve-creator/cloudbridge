@@ -242,6 +242,13 @@ Set the variables in the host's dashboard, not in a file in the repository. Open
 
 Check that the host allows **outgoing** connections to the mail servers: IMAP port 993, and SMTP port 587 (iCloud) or 465 (Gmail). Some shared hosting blocks outgoing SMTP. Reading would still work, but sending and replying would fail.
 
+### Hostinger (Business or Cloud web hosting)
+
+- Deploy as a Node.js app with **entry file `app.cjs`** (not `http.js`). Hostinger's LiteSpeed runner loads the entry with `require()`, which can't load the ES-module server directly. Build script `build`, Node 22.
+- Set `DATA_DIR` to a folder **outside** the site, e.g. `/home/u123456789/mail-mcp-data`. Each deploy goes into a new version folder, so a data folder inside it would lose every sign-in and the WhatsApp link on each update.
+- LiteSpeed starts the app when a request arrives and may stop it when idle. Mail isn't affected. WhatsApp only receives messages while the app is running (WhatsApp delivers what it missed when it reconnects), so for an always-on WhatsApp link a VPS is more reliable.
+- Settings go in hPanel → Websites → your site → Node.js → **Environment variables**. Saving restarts the app.
+
 ### Add it to Claude (claude.ai, desktop and phone apps)
 
 Settings → Connectors → **Add custom connector** → paste `https://YOUR-DOMAIN/mcp` → Add → Connect, then type your owner password on the page that opens. Once added on claude.ai it also works in the Claude iPhone and Android apps.
