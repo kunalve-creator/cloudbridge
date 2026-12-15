@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node http.js",
     "start:local": "node server.js",
-    "build": "node --check http.js && node --check tools.js && node --check whatsapp.js"
+    "build": "node --check app.cjs && node --check http.js && node --check tools.js && node --check whatsapp.js"
   },
   "license": "MIT",
   "dependencies": {
