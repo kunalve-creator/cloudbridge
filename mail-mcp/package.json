@@ -1,14 +1,17 @@
 {
   "name": "mail-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for Claude and Gemini: read, search, reply, send and delete iCloud Mail and Gmail",
-  "main": "server.js",
+  "main": "tools.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node http.js",
+    "start:local": "node server.js"
   },
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "imapflow": "^2.15.0",
     "mailparser": "^3.15.5",
     "nodemailer": "^10.6.7",
@@ -16,7 +19,8 @@
   },
   "type": "module",
   "bin": {
-    "mail-mcp": "server.js"
+    "mail-mcp": "server.js",
+    "mail-mcp-http": "http.js"
   },
   "engines": {
     "node": ">=18"

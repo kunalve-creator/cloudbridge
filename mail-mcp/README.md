@@ -150,6 +150,70 @@ Any IMAP/SMTP account works with these variables instead (it shows up as account
 
 `IMAP_HOST`, `IMAP_PORT` (993), `IMAP_USER`, `IMAP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_SECURE` (`true` for port 465), `MAIL_FROM`, `APPEND_SENT` (`false` if the provider files sent mail itself).
 
-## Using it on claude.ai, gemini.google.com or a phone app
+## Hosted version: claude.ai, Gemini app and phones
 
-The web and phone apps of Claude and Gemini can't reach a server running on your computer. They need one on the internet, with sign-in. This server runs locally: Claude Desktop, Claude Code and Gemini CLI. Hosting a mailbox connector online safely needs OAuth in front of it. That's a possible next step, but not part of this version.
+The web and phone apps of Claude and Gemini can't reach a server on your computer. For them, run `http.js` on a server with an https address. It serves the same tools at `https://YOUR-DOMAIN/mcp`, behind a sign-in that only you can pass.
+
+### How the sign-in works
+
+1. You add the connector URL in Claude or Gemini.
+2. The app opens a page on **your** server: "Claude at claude.ai wants to read, send, move and delete email in: you@icloud.com".
+3. You type your **owner password** and press Allow. The app gets a token that lasts an hour and renews itself for up to 30 days.
+
+Safeguards:
+
+- **Only apps you allow can sign in.** Only apps whose sign-in page is on a host in `ALLOWED_REDIRECT_HOSTS` (default `claude.ai,claude.com`), or a desktop tool on your own computer, can start a sign-in. Anyone else's site is refused before the password page.
+- **Wrong passwords are blocked.** After 10 wrong tries in 15 minutes from one address, or 30 in an hour from anywhere, the password page stops accepting attempts.
+- **Standard OAuth protections.** Sign-in uses OAuth 2.1 with PKCE. Codes work once, and refresh tokens are replaced every time they're used.
+- **Nothing readable on disk.** Tokens are stored only as hashes, so a copy of the data folder can't be used to read your mail.
+- **One way to sign everything out.** Change `OWNER_PASSWORD` and restart, and every connected app is signed out.
+- **Your mail passwords stay on the server.** The apps only ever get a token for this server.
+
+### Settings
+
+| Variable | |
+|---|---|
+| `PUBLIC_URL` | Required. The https address, e.g. `https://mail.example.com` |
+| `OWNER_PASSWORD` | Required. 16+ characters, and not used anywhere else. A password manager's generated one is ideal |
+| `ICLOUD_EMAIL`, `ICLOUD_APP_PASSWORD`, `GMAIL_EMAIL`, `GMAIL_APP_PASSWORD` | Mail accounts, as for the local version |
+| `ALLOWED_REDIRECT_HOSTS` | Apps allowed to sign in. Default `claude.ai,claude.com` (see Gemini below) |
+| `ALLOW_LOOPBACK_REDIRECTS` | `false` to stop desktop tools (Claude Code, Gemini CLI) signing in to the hosted server. Default `true` |
+| `MAIL_MCP_READ_ONLY` | `1` to offer only the reading tools |
+| `DATA_DIR` | Where sign-ins are kept (default `./data`). Must survive restarts and redeploys |
+| `PORT` | Default `3000` |
+| `TRUST_PROXY` | Number of proxies in front (default `1`, right for most hosts) |
+
+### Run it
+
+Any host that runs Node.js 18+ behind https works: a Node.js app on Hostinger, Render, Railway, Fly.io, or a small VPS behind Caddy or nginx.
+
+```bash
+cd mail-mcp && npm install
+PUBLIC_URL=https://mail.example.com OWNER_PASSWORD=... ICLOUD_EMAIL=... ICLOUD_APP_PASSWORD=... npm start
+```
+
+Set the variables in the host's dashboard, not in a file in the repository. Open `https://YOUR-DOMAIN/` and you should see "mail-mcp is running".
+
+Check that the host allows **outgoing** connections to the mail servers: IMAP port 993, and SMTP port 587 (iCloud) or 465 (Gmail). Some shared hosting blocks outgoing SMTP. Reading would still work, but sending and replying would fail.
+
+### Add it to Claude (claude.ai, desktop and phone apps)
+
+Settings → Connectors → **Add custom connector** → paste `https://YOUR-DOMAIN/mcp` → Add → Connect, then type your owner password on the page that opens. Once added on claude.ai it also works in the Claude iPhone and Android apps.
+
+### Add it to the Gemini app
+
+On gemini.google.com: Settings → Connected apps → **Add a custom app** (the menu name may differ while Google rolls it out), then paste `https://YOUR-DOMAIN/mcp`.
+
+Gemini's sign-in page is on a Google address that isn't allowed by default. The first time you connect, the server refuses it and prints a line like:
+
+```
+mail-mcp: refused app registration: apps at SOME-HOST may not sign in; add SOME-HOST to ALLOWED_REDIRECT_HOSTS to allow it
+```
+
+If that host is a Google one, add it (`ALLOWED_REDIRECT_HOSTS=claude.ai,claude.com,SOME-HOST`), restart, and connect again. Only add hosts you recognize.
+
+### Signing out
+
+- One app: remove the connector in that app.
+- Everything: change `OWNER_PASSWORD` and restart.
+- Also revoke the app-specific passwords at account.apple.com / myaccount.google.com if the server itself may be compromised.
